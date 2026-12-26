@@ -28,14 +28,14 @@
 
 ## 2. 自动化测试结果
 
-**最终实际结果：Ran 24 tests in 2.591s — OK。** 失败 0、错误 0、跳过 0；原始日志落盘时间晚于最终代码与最终演示运行。
+**最终实际结果：Ran 24 tests in 2.718s — OK。** 失败 0、错误 0、跳过 0；原始日志落盘时间晚于最终代码与最终演示运行（含提交前移除底部元数据后的复测）。
 
 | 模块 | 用例数 | 作用 |
 |---|---:|---|
 | `tests.test_generator` | 5 | 同种子字节级复现、注入计数可观测、不同种子变化、零注入干净数据、非法参数拒绝 |
 | `tests.test_pipeline` | 8 | DAU 口径、时区边界、重复/冲突、清洗优先级、端到端行数守恒与导出、重跑幂等与历史、非法输入、导出故障整事务回滚 |
 | `tests.test_verifier` | 4 | 纯 Python 重算对账、手工边界规则对账、篡改导出会被抓出、缺失产物报错 |
-| `tests.test_web` | 3 | HTML/CSS/JS/健康接口、Dashboard payload 与 DuckDB 表逐项一致且三维度事件量和守恒、404/503 |
+| `tests.test_web` | 3 | HTML/CSS/JS/健康接口（并断言底部版本/运行元数据元素已移除）、Dashboard payload 与 DuckDB 表逐项一致且三维度事件量和守恒、404/503 |
 | `tests.test_cli` | 4 | demo/generate/run 实际流程、确定性 manifest、错误退出码与信息、版本 |
 | **合计** | **24** | **全部通过** |
 
@@ -60,7 +60,7 @@
 | 同上 | `test_python_rules_match_timezone_dedup_and_priority_on_handcrafted_rows` | 11 行手工混样（含 `event_type/event_time` 空值）：独立 Python 与 SQL 路径在删重2、冲突1、拒绝5、有效4、各原因计数、每日 DAU/事件上全部一致 |
 | 同上 | `test_tampered_export_is_detected` | 把导出的首日 DAU +1 → verifier 必须 failed 并指出 CSV `.dau` 差异；未改 DB 的对照仍 passed，证明非恒真 |
 | 同上 | `test_missing_artifacts_raise_verification_error` | 缺导出/缺原始文件→`VerificationError`，不伪造通过 |
-| `test_web.py` | `test_static_assets_and_health_are_served_locally` | `/` 200 HTML 含标题/脚本引用与 CSP；CSS/JS/SVG 200 与 MIME；`/api/health` 200 且 run_id/days 对应实际运行 |
+| `test_web.py` | `test_static_assets_and_health_are_served_locally` | `/` 200 HTML 含标题/脚本引用与 CSP，且不含 `.sidebar-foot/#footerRun/#footerMeta/#navVersion` 底部元数据；CSS/JS/SVG 200 与 MIME；`/api/health` 200 且 run_id/days 对应实际运行 |
 | 同上 | `test_dashboard_payload_matches_duckdb_marts_and_conservation` | API 5 天；meta 版本/窗口/时区；daily、daily_event_types、daily_channels、daily_hourly 各自 event 总数=有效事件；SQL 直查日表逐行等于 payload daily；quality 一致 |
 | 同上 | `test_unknown_path_is_404_and_missing_database_is_503` | `/nope`、静态路径遍历均404；无仓库读服务抛 `WarehouseNotReady`，HTTP `/api/dashboard` 503 且 `not_ready` |
 | `test_cli.py` | `test_demo_generate_and_run_work_from_cli` | CLI demo 实际写 raw/manifest/四类产出；summary status success、有效300；run 重跑返回0并打印运行ID |
@@ -126,6 +126,7 @@
 | 默认全区间 | `2026.09.01 — 2026.09.30 · 30 个自然日` |
 | 初始 KPI 与独立 API 计算结果 | 日均四舍五入、事件量、有效率全部匹配 → true |
 | 质量口径标识 | 健康卡标题为“全量数据有效率”、脚注“全量口径 · 不随日期筛选”、质量区说明为全量，默认与近7日下标识均真实可见 → true |
+| 底部元数据已移除 | 侧栏的 v1.0.0、Python · DuckDB，以及主区域底部的成功运行 run_id、版本/耗时/哈希整行均不存在于 DOM：`footer_metadata_removed=true`；页面其余交互全部通过，console/page errors 仍为 0 |
 | DOM/图表渲染数量 | DAU SVG 1；逐日表 30 行；事件类型图例 6；小时柱24；渠道3；拒绝原因5 |
 | 悬浮提示 | visible，包含日活、事件、人均事件；实际样本：2026-09-16 周三，DAU 7,098，有效事件31,384，人均4.42 |
 | 近7日预设 | `2026.09.24—09.30 · 7日`；日均7,165、事件235,094、日表7行、高亮“近7日”，与 API 独立计算一致 |

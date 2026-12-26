@@ -50,6 +50,8 @@ class DashboardServerTests(unittest.TestCase):
         self.assertIn("/static/app.js", html)
         self.assertEqual(headers.get_content_type(), "text/html")
         self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
+        for removed in ("sidebar-foot", 'id="footerRun"', 'id="footerMeta"', 'id="navVersion"'):
+            self.assertNotIn(removed, html)
         for path, expected_type in (
             ("/static/styles.css", "text/css"),
             ("/static/app.js", "text/javascript"),

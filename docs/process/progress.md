@@ -18,6 +18,7 @@
 | 09:09 | M8 最终真实浏览器复测 | 对最终仓库/静态代码重跑真实Chromium：初始/近7日/自定义/导出/全量标签/导航均过，console/page errors=0；重拍全部截图 | [ui_smoke_report.json](../evidence/ui_smoke_report.json)、[截图](../evidence/screenshots/dashboard_overview_1m.png) |
 | 09:10 | M9 最终测试日志 | `python app.py test` 真跑：**Ran 24 tests in 2.591s — OK**；包括新增原子回滚测试 | [test-output.txt](../evidence/test-output.txt) |
 | 09:11 | M10 关键改动与文档化 | 仪表盘/CLI提交 `57ee40c`；关键UI修复独立提交 `771ae73`（父提交保留缺陷快照，真实5增3删diff）；补全设计/测试/AI/受控复测/README/样例 | [测试与实测报告](../evidence/test-report.md)、`git show 771ae73` |
+| 13:39–13:40 | M11 按最终提交要求精简界面底部 | 用户确认无需答辩、只交八类材料后，应用户要求移除侧栏底部“v1.0.0 / Python · DuckDB”和主区域底部“成功运行 run_id / 版本·环境·耗时·哈希”四个部分；真实 Chromium 复测与24项自动测试通过，截图与日志刷新 | `ui_smoke_report.json` 的 `footer_metadata_removed=true`、新截图、新 `test-output.txt` |
 
 ## 2. 本地任务板（最终状态）
 

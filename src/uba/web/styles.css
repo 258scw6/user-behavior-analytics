@@ -169,16 +169,6 @@ svg { display: block; }
 .sidebar-status div { display: flex; flex-direction: column; gap: 3px; }
 .sidebar-status strong { font-size: 11.5px; font-weight: 550; color: #d7e4f8; }
 .sidebar-status small { font-size: 10px; color: #748dae; }
-.sidebar-foot {
-  padding: 0 10px;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--number);
-  font-size: 10px;
-  color: #5e7495;
-  letter-spacing: 0.25px;
-}
 
 /* Main frame */
 .main {
@@ -547,11 +537,6 @@ svg { display: block; }
   color: #607591; font-size: 10.5px; line-height: 1.7;
 }
 .quality-note svg { width: 17px; height: 17px; margin-top: 1px; flex: none; fill: none; stroke: #4e7ded; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; margin-top: 23px; padding: 0 3px; color: #8d9bb0; font-size: 10.5px; line-height: 1.6; }
-.footer > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
-.footer-dot { width: 6px; height: 6px; border-radius: 50%; background: #21bca9; box-shadow: 0 0 0 3px rgba(33, 188, 169, 0.1); }
-#footerRun { color: #5d7392; font-family: var(--number); letter-spacing: 0.15px; }
-
 /* Floating chart tooltip */
 .chart-tooltip {
   position: fixed;
@@ -584,7 +569,7 @@ svg { display: block; }
 @media (max-width: 1150px) {
   .sidebar { width: 76px; padding-left: 12px; padding-right: 12px; align-items: center; }
   .brand { padding: 0; }
-  .brand-text, .nav-caption, .nav-item:not(.is-active)::before, .nav-item.is-active::before, .nav-item span, .sidebar-status, .sidebar-foot { display: none; }
+  .brand-text, .nav-caption, .nav-item:not(.is-active)::before, .nav-item.is-active::before, .nav-item span, .sidebar-status { display: none; }
   .nav-list { margin-top: 41px; width: 100%; align-items: center; }
   .nav-item { justify-content: center; padding: 13px; width: 44px; height: 44px; font-size: 0; gap: 0; }
   .nav-item svg { width: 19px; height: 19px; }

@@ -8,6 +8,7 @@
     "initial_kpis_match": true,
     "quality_scope_labelled_global": true,
     "initial_nav_is_overview": true,
+    "footer_metadata_removed": true,
     "chart_counts": {
       "dau_svg": 1,
       "daily_table_rows": 30,

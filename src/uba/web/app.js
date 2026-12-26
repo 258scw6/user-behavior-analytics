@@ -60,19 +60,6 @@
     return n.toFixed(Number.isInteger(n) ? 0 : 1);
   }
 
-  function fmtDuration(ms) {
-    const value = Number(ms) || 0;
-    if (value >= 1000) return (value / 1000).toFixed(3) + " s";
-    return value.toFixed(0) + " ms";
-  }
-
-  function fmtClock(utcText) {
-    if (!utcText) return "—";
-    const date = new Date(utcText);
-    if (Number.isNaN(date.getTime())) return "—";
-    return date.toLocaleString("zh-CN", { hour12: false, timeZone: "Asia/Shanghai" });
-  }
-
   function parseISO(iso) { return new Date(iso + "T00:00:00Z"); }
   function toISO(date) { return date.toISOString().slice(0, 10); }
   function addDays(iso, amount) { return toISO(new Date(parseISO(iso).getTime() + amount * DAY_MS)); }
@@ -293,7 +280,7 @@
     renderHourly(view.hours);
     renderChannels(view.channels);
     renderQuality(quality);
-    renderMeta(quality);
+    renderMeta();
   }
 
   function renderRange(view) {
@@ -804,13 +791,9 @@
     });
   }
 
-  function renderMeta(quality) {
+  function renderMeta() {
     const meta = state.payload.meta;
-    setText("navVersion", meta.version || "1.0.0");
     setText("tzChip", "时区 · " + (meta.timezone || "Asia/Shanghai"));
-    setText("footerRun", `成功运行 · ${meta.run_id}`);
-    const digest = meta.source_sha256 ? meta.source_sha256.slice(0, 12) + "…" : "—";
-    setText("footerMeta", `v${meta.version} · Python ${meta.python} · DuckDB ${meta.duckdb} · 处理 ${fmtDuration(meta.duration_ms)} · 完成于 ${fmtClock(meta.finished_at_utc)} · 输入 ${digest}`);
     document.title = `流析 · 用户行为分析驾驶舱｜${dateDot(state.start)}–${dateDot(state.end)}`;
   }
 

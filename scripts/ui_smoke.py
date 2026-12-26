@@ -93,6 +93,9 @@ def main() -> int:
             and "不随上方日期筛选变化" in page.locator("#quality .section-heading p:not(.eyebrow)").inner_text()
         )
         report["checks"]["initial_nav_is_overview"] = page.locator(".nav-item.is-active").inner_text() == "运营总览"
+        report["checks"]["footer_metadata_removed"] = (
+            page.locator(".sidebar-foot, .footer, #footerRun, #footerMeta, #navVersion").count() == 0
+        )
         report["checks"]["chart_counts"] = {
             "dau_svg": page.locator("#dauChart svg").count(),
             "daily_table_rows": page.locator("#dailyTable tbody tr").count(),
