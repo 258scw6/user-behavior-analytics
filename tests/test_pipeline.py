@@ -4,6 +4,7 @@ import csv
 import unittest
 from datetime import date, datetime
 from pathlib import Path
+from unittest.mock import patch
 
 import duckdb
 
@@ -98,8 +99,12 @@ class PipelineMetricTests(unittest.TestCase):
             self.assertEqual(quality["valid_events"], 3)
             self.assertEqual(quality["reject_reason_counts"]["invalid_event_type"], 1)
             self.assertEqual(quality["raw_rows"], quality["duplicate_rows_removed"] + quality["rejected_rows"] + quality["valid_events"])
-            facts = query(db, "SELECT event_id, user_id, event_type, channel FROM fact_events ORDER BY event_id")
-            self.assertEqual(facts, [("E1", "U000001", "view", "app"), ("E2", "U000002", "search", "web"), ("E3", "U000004", "view", "mini_program")])
+            facts = query(db, "SELECT source_row_no, event_id, user_id, event_type, channel FROM fact_events ORDER BY event_id")
+            self.assertEqual(facts, [
+                (1, "E1", "U000001", "view", "app"),
+                (3, "E2", "U000002", "search", "web"),
+                (5, "E3", "U000004", "view", "mini_program"),
+            ])
             # The first E4 row is invalid, but it still owns the event_id; the later valid copy is only a duplicate.
             self.assertEqual(query(db, "SELECT COUNT(*) FROM fact_events WHERE event_id='E4'")[0][0], 0)
             self.assertEqual([(row["date"], int(row["dau"]), int(row["event_count"])) for row in read_daily(out)], [("2026-09-01", 3, 3), ("2026-09-02", 0, 0)])
@@ -236,6 +241,25 @@ class PipelineIntegrationTests(unittest.TestCase):
             all_invalid = write_raw(tmp / "invalid.csv", [("E1", "bad", "view", "2026-09-01T01:00:00Z", "app")])
             with self.assertRaises(PipelineError):
                 run_pipeline(all_invalid, tmp / "f.duckdb", tmp / "f")
+
+    def test_failed_export_rolls_back_marts_and_leaves_previous_run_visible(self) -> None:
+        with workdir("atomic") as tmp:
+            raw = write_raw(tmp / "raw.csv", [
+                ("E1", "U000001", "view", "2026-09-01T01:00:00Z", "app"),
+                ("E2", "U000002", "view", "2026-09-01T02:00:00Z", "app"),
+            ])
+            database, out = tmp / "uba.duckdb", tmp / "out"
+            first = run_pipeline(raw, database, out, start_date="2026-09-01", days=1)
+            first_csv = (out / "dau_daily.csv").read_bytes()
+            with patch("uba.pipeline._write_csv", side_effect=OSError("simulated disk failure")):
+                with self.assertRaises(OSError):
+                    run_pipeline(raw, database, out, start_date="2026-09-01", days=1)
+            self.assertEqual(query(database, "SELECT COUNT(*) FROM pipeline_runs")[0][0], 1)
+            self.assertEqual(query(database, "SELECT run_id FROM pipeline_runs")[0][0], first["run_id"])
+            self.assertEqual(query(database, "SELECT summary_json IS NOT NULL FROM pipeline_runs")[0][0], True)
+            self.assertEqual(query(database, "SELECT COUNT(*) FROM fact_events")[0][0], 2)
+            self.assertEqual((out / "dau_daily.csv").read_bytes(), first_csv)
+            self.assertEqual([path.name for path in out.iterdir() if path.name.startswith(".staging-")], [])
 
 
 if __name__ == "__main__":

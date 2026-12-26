@@ -5,7 +5,9 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import platform
+import shutil
 import time
 import uuid
 from datetime import date, datetime, timedelta, timezone
@@ -311,6 +313,8 @@ def run_pipeline(
     out = Path(output_dir)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    staging = out / f".staging-{uuid.uuid4().hex[:8]}"
+    staging.mkdir(parents=True, exist_ok=False)
 
     started_at = _utc_now()
     started_perf = time.perf_counter()
@@ -327,12 +331,13 @@ def run_pipeline(
         con.execute("BEGIN TRANSACTION")
         transaction_open = True
 
-        # Explicit VARCHAR + serial single-thread scan keeps _row_no aligned with file order.
+        # WITH ORDINALITY gives a native 1-based position in the CSV scan. Keeping
+        # all columns as text avoids lossy inference before validation.
         con.execute(
             """
             CREATE OR REPLACE TABLE raw_events AS
             SELECT
-                CAST(ROW_NUMBER() OVER () AS BIGINT) AS _row_no,
+                CAST(ordinality AS BIGINT) AS _row_no,
                 CAST(event_id AS VARCHAR) AS event_id,
                 CAST(user_id AS VARCHAR) AS user_id,
                 CAST(event_type AS VARCHAR) AS event_type,
@@ -345,6 +350,7 @@ def run_pipeline(
                 parallel = false,
                 nullstr = ''
             )
+            WITH ORDINALITY
             """,
             [str(source)],
         )
@@ -468,9 +474,6 @@ def run_pipeline(
                 active_days,
             ],
         )
-        con.execute("COMMIT")
-        transaction_open = False
-
         daily_rows = con.execute(
             """
             SELECT date, dau, event_count, events_per_active_user
@@ -478,7 +481,7 @@ def run_pipeline(
             """
         ).fetchall()
         _write_csv(
-            out / "dau_daily.csv",
+            staging / "dau_daily.csv",
             ["date", "dau", "event_count", "events_per_active_user"],
             [
                 [row[0].isoformat(), int(row[1]), int(row[2]), float(row[3])]
@@ -494,7 +497,7 @@ def run_pipeline(
                 """
             ).fetchall()
             _write_csv(
-                out / "rejected_events.csv",
+                staging / "rejected_events.csv",
                 ["source_row_no", "event_id", "user_id", "event_type", "event_time", "channel", "reject_reason"],
                 [
                     [int(row[0]), row[1] or "", row[2] or "", row[3] or "", row[4] or "", row[5], row[6]]
@@ -502,8 +505,6 @@ def run_pipeline(
                 ],
             )
 
-        finished_at = _utc_now()
-        duration_ms = round((time.perf_counter() - started_perf) * 1000, 2)
         summary: dict[str, Any] = {
             "schema_version": 1,
             "status": "success",
@@ -511,8 +512,8 @@ def run_pipeline(
             "tool_version": __version__,
             "run_id": run_id,
             "started_at_utc": started_at.isoformat(timespec="seconds") + "Z",
-            "finished_at_utc": finished_at.isoformat(timespec="seconds") + "Z",
-            "duration_ms": duration_ms,
+            "finished_at_utc": None,
+            "duration_ms": None,
             "input": {
                 "source_file": str(input_path),
                 "sha256": source_sha,
@@ -549,7 +550,27 @@ def run_pipeline(
         ):
             summary["tables"][table] = int(con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0])
 
+        quality_document = {
+            "schema_version": 1,
+            "project": PROJECT_NAME,
+            "tool_version": __version__,
+            **quality,
+        }
+        (staging / "data_quality.json").write_text(
+            json.dumps(quality_document, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+        finished_at = _utc_now()
+        duration_ms = round((time.perf_counter() - started_perf) * 1000, 2)
+        summary["finished_at_utc"] = finished_at.isoformat(timespec="seconds") + "Z"
+        summary["duration_ms"] = duration_ms
         summary_json = json.dumps(summary, ensure_ascii=False)
+        (staging / "run_summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+        # Marts, run history and its summary become visible to readers in one commit.
         con.execute(
             """
             UPDATE pipeline_runs
@@ -561,13 +582,18 @@ def run_pipeline(
         con.execute(
             "DROP TABLE IF EXISTS stg_classified; DROP TABLE IF EXISTS stg_ranked; DROP TABLE IF EXISTS stg_normalized"
         )
-        (out / "data_quality.json").write_text(
-            json.dumps({"schema_version": 1, "project": PROJECT_NAME, "tool_version": __version__, **quality}, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        (out / "run_summary.json").write_text(
-            json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        con.execute("COMMIT")
+        transaction_open = False
+
+        publish_names = ["dau_daily.csv", "data_quality.json", "run_summary.json"]
+        if export_rejected:
+            publish_names.append("rejected_events.csv")
+        for name in publish_names:
+            os.replace(staging / name, out / name)
+        if not export_rejected:
+            stale_rejected = out / "rejected_events.csv"
+            if stale_rejected.exists():
+                stale_rejected.unlink()
         return summary
     except Exception:
         if transaction_open:
@@ -578,3 +604,4 @@ def run_pipeline(
         raise
     finally:
         con.close()
+        shutil.rmtree(staging, ignore_errors=True)
