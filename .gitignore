@@ -1,0 +1,18 @@
+# Local environment and caches
+.venv/
+.cache/
+.tmp/
+__pycache__/
+*.py[cod]
+*.duckdb.wal
+
+# Large generated datasets and benchmark artifacts
+data/generated/
+data/benchmarks/
+
+# Local IDE / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
