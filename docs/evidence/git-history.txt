@@ -1,6 +1,71 @@
-# Git 版本历史快照（最终文档提交之前）
+# Git 版本历史快照（提交前文档同步）
 
-由 `git log --format=fuller --stat` 生成；本次发布最终文档/证据提交及附注标签 v1.0.0 紧随其后。
+由 `git log --format=fuller --stat` 生成；紧随本次同步的文档修正提交及附注标签 v1.0.0 为最终提交。
+commit cd0d700337012bdbcc65f40cfd26e96c1f18dfa8
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T13:40:10+08:00
+Subject: style(ui): remove runtime metadata from dashboard bottom
+
+
+ docs/01-overall-design.md                          |   2 +-
+ docs/02-detailed-design.md                         |   4 ++--
+ docs/evidence/screenshots/dashboard_full_1m.png    | Bin 580925 -> 570763 bytes
+ docs/evidence/screenshots/dashboard_last7_1m.png   | Bin 450668 -> 448053 bytes
+ .../evidence/screenshots/dashboard_overview_1m.png | Bin 455959 -> 453430 bytes
+ docs/evidence/screenshots/dashboard_quality_1m.png | Bin 317766 -> 312980 bytes
+ docs/evidence/test-output.txt                      |   2 +-
+ docs/evidence/test-report.md                       |   7 ++++---
+ docs/evidence/ui_smoke_report.json                 |   1 +
+ docs/process/progress.md                           |   1 +
+ scripts/ui_smoke.py                                |   3 +++
+ src/uba/web/app.js                                 |  21 ++-------------------
+ src/uba/web/index.html                             |   8 --------
+ src/uba/web/styles.css                             |  17 +----------------
+ tests/test_web.py                                  |   2 ++
+ 15 files changed, 18 insertions(+), 50 deletions(-)
+commit f16e79428d2ff5cfad8febb0fd1c1003505e7150
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T09:12:25+08:00
+Subject: docs: publish verified v1.0.0 design, samples and evidence
+
+
+ README.md                                          |   193 +
+ data/sample/sample_events.csv                      | 10741 +++++++++++++++++++
+ data/sample/sample_events.manifest.json            |    49 +
+ docs/00-requirements.md                            |    17 +-
+ docs/01-overall-design.md                          |   145 +
+ docs/02-detailed-design.md                         |   281 +
+ docs/evidence/benchmark_console.txt                |    30 +
+ docs/evidence/benchmark_results.json               |   166 +
+ docs/evidence/benchmark_table.md                   |    17 +
+ docs/evidence/controlled_retest_console.txt        |    29 +
+ docs/evidence/controlled_retest_verify.txt         |    18 +
+ docs/evidence/demo_console.txt                     |    29 +
+ docs/evidence/environment.txt                      |    17 +
+ .../generator_optimization_initial_benchmark.txt   |    30 +
+ docs/evidence/git-history.txt                      |    81 +
+ docs/evidence/screenshots/dashboard_full_1m.png    |   Bin 0 -> 580925 bytes
+ docs/evidence/screenshots/dashboard_last7_1m.png   |   Bin 0 -> 450668 bytes
+ .../evidence/screenshots/dashboard_overview_1m.png |   Bin 0 -> 455959 bytes
+ docs/evidence/screenshots/dashboard_quality_1m.png |   Bin 0 -> 317766 bytes
+ .../exported_dau_2026-09-10_to_2026-09-20.csv      |    12 +
+ docs/evidence/test-output.txt                      |    30 +
+ docs/evidence/test-report.md                       |   180 +
+ docs/evidence/ui_smoke_report.json                 |    48 +
+ docs/evidence/verify_console.txt                   |    18 +
+ docs/process/ai-collaboration.md                   |   104 +
+ docs/process/ai-review-round1.md                   |    48 +
+ docs/process/ai-review-round2.md                   |    36 +
+ docs/process/controlled-retest.md                  |   167 +
+ docs/process/progress.md                           |    60 +
+ examples/sample_run/data_quality.json              |    26 +
+ examples/sample_run/dau_daily.csv                  |    31 +
+ examples/sample_run/rejected_events.csv            |   341 +
+ examples/sample_run/run_summary.json               |    64 +
+ examples/sample_run/sample.duckdb                  |   Bin 0 -> 3158016 bytes
+ examples/sample_run/verification_report.json       |    38 +
+ scripts/benchmark.py                               |   172 +
+ 36 files changed, 13210 insertions(+), 8 deletions(-)
 commit 771ae73f0157ac236efb3fd5f3c4b121ac20f206
 Author: uba-student <uba-student@localhost>
 AuthorDate: 2026-12-26T09:11:41+08:00
