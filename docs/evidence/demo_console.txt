@@ -1,0 +1,29 @@
+﻿[1/2] 生成合成原始日志 ...
+  合成 CSV : raw_events.csv
+  原始行数 : 1,074,000（其中完全重复 40,000 行）
+  SHA-256  : fa87918130f0240bf4dd88eaf6326b5ca0051707d76edb72815b870b78d62954
+  Seed     : 20261012    窗口: 2026-09-01 起 30 天
+[2/2] 执行清洗、去重、聚合并导出 ...
+==================================================================
+基于大数据的用户行为分析系统  v1.0.0
+==================================================================
+运行 ID       : 20261226T010758Z-ccd51ea3
+原始记录      : 1,074,000
+去重删除      : 40,000 行（重复/冲突 ID 40,000 个，其中冲突 0 个）
+  拒绝-missing_required   : 10,000
+  拒绝-invalid_user_id    : 4,000
+  拒绝-invalid_event_type : 7,000
+  拒绝-invalid_timestamp  : 9,000
+  拒绝-out_of_window      : 4,000
+拒绝合计      : 34,000
+有效事件      : 1,000,000
+覆盖用户      : 8,000
+活跃自然日    : 30（2026-09-01 至 2026-09-30，Asia/Shanghai）
+数据有效率    : 93.11%
+处理耗时      : 2.216 秒
+日活 CSV      : D:\实训\user-behavior-analytics\data\output\demo\dau_daily.csv
+质量报告      : D:\实训\user-behavior-analytics\data\output\demo\data_quality.json
+运行摘要      : D:\实训\user-behavior-analytics\data\output\demo\run_summary.json
+------------------------------------------------------------------
+下一步：python app.py serve    然后打开 http://127.0.0.1:8000
+数据仓库      : D:\实训\user-behavior-analytics\data\warehouse\uba.duckdb

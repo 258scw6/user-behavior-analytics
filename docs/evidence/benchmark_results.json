@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "measured_at_local": "2026-12-26T09:07:02+08:00",
+  "measurement": "wall_clock_seconds_from_python_perf_counter",
+  "repeat": 3,
+  "dataset": {
+    "days": 30,
+    "users_in_pool": 8000,
+    "seed": 20261012,
+    "start_date": "2026-09-01",
+    "rates": "GenerationSpec defaults"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "duckdb": "2.0.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 24,
+    "description": "AMD Ryzen 9 7845HX, 24 logical CPUs, 15.2 GiB RAM, Windows 11 (10.0.26300), local disk"
+  },
+  "sizes": [
+    {
+      "base_events": 100000,
+      "raw_rows": 107400,
+      "raw_mb": 5.57,
+      "database_mb": 10.76,
+      "generate_seconds": 0.478,
+      "etl_seconds": [
+        0.658,
+        0.643,
+        0.63
+      ],
+      "etl_median_seconds": 0.643,
+      "raw_rows_per_second_median": 167030,
+      "valid_events_per_second_median": 155521,
+      "raw_rows_per_second_each": [
+        163222,
+        167030,
+        170476
+      ],
+      "pipeline_reported_last_ms": 477.82,
+      "python_verify_seconds": 0.411,
+      "verification_status": "passed",
+      "verification_mismatches": 0,
+      "quality": {
+        "run_id": "20261226T010704Z-f1b6462d",
+        "analysis_start": "2026-09-01",
+        "analysis_end": "2026-09-30",
+        "timezone": "Asia/Shanghai",
+        "raw_rows": 107400,
+        "duplicate_rows_removed": 4000,
+        "duplicate_event_ids": 4000,
+        "conflicting_event_ids": 0,
+        "rejected_rows": 3400,
+        "valid_events": 100000,
+        "valid_users": 7898,
+        "active_days": 30,
+        "valid_rate_percent": 93.11,
+        "duplicate_rate_percent": 3.72,
+        "reject_reason_counts": {
+          "missing_required": 1000,
+          "invalid_user_id": 400,
+          "invalid_event_type": 700,
+          "invalid_timestamp": 900,
+          "out_of_window": 400
+        }
+      },
+      "raw_sha256": "205b03b1b0f5f62f2df215b4b318cb0041bdc37a2444c1fb547c652ba1a6ebf4"
+    },
+    {
+      "base_events": 500000,
+      "raw_rows": 537000,
+      "raw_mb": 27.85,
+      "database_mb": 73.01,
+      "generate_seconds": 2.418,
+      "etl_seconds": [
+        1.44,
+        1.382,
+        1.395
+      ],
+      "etl_median_seconds": 1.395,
+      "raw_rows_per_second_median": 384946,
+      "valid_events_per_second_median": 358423,
+      "raw_rows_per_second_each": [
+        372917,
+        388567,
+        384946
+      ],
+      "pipeline_reported_last_ms": 1281.48,
+      "python_verify_seconds": 2.048,
+      "verification_status": "passed",
+      "verification_mismatches": 0,
+      "quality": {
+        "run_id": "20261226T010710Z-a00623fe",
+        "analysis_start": "2026-09-01",
+        "analysis_end": "2026-09-30",
+        "timezone": "Asia/Shanghai",
+        "raw_rows": 537000,
+        "duplicate_rows_removed": 20000,
+        "duplicate_event_ids": 20000,
+        "conflicting_event_ids": 0,
+        "rejected_rows": 17000,
+        "valid_events": 500000,
+        "valid_users": 7999,
+        "active_days": 30,
+        "valid_rate_percent": 93.11,
+        "duplicate_rate_percent": 3.72,
+        "reject_reason_counts": {
+          "missing_required": 5000,
+          "invalid_user_id": 2000,
+          "invalid_event_type": 3500,
+          "invalid_timestamp": 4500,
+          "out_of_window": 2000
+        }
+      },
+      "raw_sha256": "f903dbd9d4e1d3eed8ca1de1cc13d68292c7334bee9c36f807aa7f49062fe750"
+    },
+    {
+      "base_events": 1000000,
+      "raw_rows": 1074000,
+      "raw_mb": 55.7,
+      "database_mb": 139.51,
+      "generate_seconds": 4.947,
+      "etl_seconds": [
+        2.307,
+        2.375,
+        2.628
+      ],
+      "etl_median_seconds": 2.375,
+      "raw_rows_per_second_median": 452211,
+      "valid_events_per_second_median": 421053,
+      "raw_rows_per_second_each": [
+        465540,
+        452211,
+        408676
+      ],
+      "pipeline_reported_last_ms": 2445.7,
+      "python_verify_seconds": 3.868,
+      "verification_status": "passed",
+      "verification_mismatches": 0,
+      "quality": {
+        "run_id": "20261226T010723Z-f4caf541",
+        "analysis_start": "2026-09-01",
+        "analysis_end": "2026-09-30",
+        "timezone": "Asia/Shanghai",
+        "raw_rows": 1074000,
+        "duplicate_rows_removed": 40000,
+        "duplicate_event_ids": 40000,
+        "conflicting_event_ids": 0,
+        "rejected_rows": 34000,
+        "valid_events": 1000000,
+        "valid_users": 8000,
+        "active_days": 30,
+        "valid_rate_percent": 93.11,
+        "duplicate_rate_percent": 3.72,
+        "reject_reason_counts": {
+          "missing_required": 10000,
+          "invalid_user_id": 4000,
+          "invalid_event_type": 7000,
+          "invalid_timestamp": 9000,
+          "out_of_window": 4000
+        }
+      },
+      "raw_sha256": "fa87918130f0240bf4dd88eaf6326b5ca0051707d76edb72815b870b78d62954"
+    }
+  ]
+}

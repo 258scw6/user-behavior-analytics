@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "project": "基于大数据的用户行为分析系统",
+  "generator_version": "1.0.0",
+  "start_date": "2026-09-01",
+  "days": 30,
+  "seed": 20261012,
+  "users_in_pool": 1500,
+  "base_valid_events": 10000,
+  "raw_rows": 10740,
+  "expected": {
+    "valid_events": 10000,
+    "duplicate_rows_removed": 400,
+    "rejected_rows": 340,
+    "rejection_reasons": {
+      "missing_required": 100,
+      "invalid_user_id": 40,
+      "invalid_event_type": 70,
+      "invalid_timestamp": 90,
+      "out_of_window": 40
+    }
+  },
+  "injected": {
+    "duplicate_rows": 400,
+    "missing_event_id": 20,
+    "missing_user_id": 80,
+    "invalid_user_id": 40,
+    "invalid_event_type": 70,
+    "invalid_timestamp": 90,
+    "out_of_window": 40
+  },
+  "file_name": "sample_events.csv",
+  "file_size_bytes": 584198,
+  "sha256": "e0a323b85f646af7263e5c2d37907392956a14e85c9bdc7953e82d913953825b",
+  "spec": {
+    "start_date": "2026-09-01",
+    "days": 30,
+    "events": 10000,
+    "users": 1500,
+    "seed": 20261012,
+    "duplicate_rate": 0.04,
+    "missing_event_rate": 0.002,
+    "missing_user_rate": 0.008,
+    "invalid_user_rate": 0.004,
+    "invalid_event_type_rate": 0.007,
+    "invalid_time_rate": 0.009,
+    "out_of_window_rate": 0.004
+  }
+}

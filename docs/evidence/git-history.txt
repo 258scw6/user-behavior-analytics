@@ -1,0 +1,81 @@
+# Git 版本历史快照（最终文档提交之前）
+
+由 `git log --format=fuller --stat` 生成；本次发布最终文档/证据提交及附注标签 v1.0.0 紧随其后。
+commit 771ae73f0157ac236efb3fd5f3c4b121ac20f206
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T09:11:41+08:00
+Subject: fix(ui): clamp ISO date strings without numeric coercion
+
+
+ src/uba/web/app.js | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+commit 57ee40c1be629864ade6b1b8498e7c864bf06287
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T09:11:37+08:00
+Subject: feat: add offline analytics dashboard and CLI
+
+
+ app.py                  |  16 +
+ requirements-dev.txt    |   5 +
+ requirements.txt        |   2 -
+ scripts/ui_smoke.py     | 206 ++++++++++++
+ src/uba/cli.py          | 279 ++++++++++++++++
+ src/uba/server.py       | 126 +++++++
+ src/uba/service.py      | 148 ++++++++
+ src/uba/web/app.js      | 873 ++++++++++++++++++++++++++++++++++++++++++++++++
+ src/uba/web/favicon.svg |  10 +
+ src/uba/web/index.html  | 286 ++++++++++++++++
+ src/uba/web/styles.css  | 631 ++++++++++++++++++++++++++++++++++
+ tests/test_cli.py       |  74 ++++
+ tests/test_web.py       | 132 ++++++++
+ 13 files changed, 2786 insertions(+), 2 deletions(-)
+commit 13313be947a74f1429d8f498cb66a601c1e1ef99
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T09:11:31+08:00
+Subject: fix(data): publish runs atomically and keep scan ordinality
+
+
+ src/uba/pipeline.py    | 63 +++++++++++++++++++++++++++++++++++---------------
+ tests/test_pipeline.py | 28 ++++++++++++++++++++--
+ 2 files changed, 71 insertions(+), 20 deletions(-)
+commit 70d5e5f467802d0002826977cebd1c55b2dcd9ee
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T09:04:19+08:00
+Subject: feat: independently recompute and verify DAU results
+
+
+ src/uba/verifier.py    | 264 +++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_verifier.py |  94 ++++++++++++++++++
+ 2 files changed, 358 insertions(+)
+commit fb958fa68e09baf3021d947a7432d4440f51d48d
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T09:04:19+08:00
+Subject: feat: implement audited DuckDB batch pipeline
+
+
+ src/uba/pipeline.py    | 580 +++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_pipeline.py | 242 +++++++++++++++++++++
+ 2 files changed, 822 insertions(+)
+commit d759fe97150d61bafd6633552be9942717546f85
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T09:04:18+08:00
+Subject: feat: add deterministic synthetic event generator
+
+
+ .gitignore              |   4 +-
+ src/uba/generator.py    | 280 ++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/__init__.py       |   2 +
+ tests/support.py        |  60 +++++++++++
+ tests/test_generator.py |  90 ++++++++++++++++
+ 5 files changed, 435 insertions(+), 1 deletion(-)
+commit f85f5387eab3452c874a2b2e536cb21fde1493ee
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T08:34:18+08:00
+Subject: docs: define requirements and project scope
+
+
+ .gitignore              | 18 ++++++++++
+ docs/00-requirements.md | 87 +++++++++++++++++++++++++++++++++++++++++++++++++
+ requirements.txt        |  3 ++
+ src/uba/__init__.py     |  6 ++++
+ 4 files changed, 114 insertions(+)

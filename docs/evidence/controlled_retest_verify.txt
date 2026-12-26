@@ -1,0 +1,18 @@
+﻿==================================================================
+独立复核：标准库 Python 重新扫描原始 CSV（不读取事实表来推指标）
+==================================================================
+结论          : 通过
+复核运行      : 20261226T010155Z-846d1e0e
+原始记录      : 226,800
+重复删除      : 20,000
+规则拒绝      : 6,800
+有效事件      : 200,000
+有效用户      : 7,988
+活跃自然日    : 14
+DuckDB 对照   : 已核对
+  independent_python_recalculation   : passed
+  row_conservation                   : passed
+  exported_json_matches              : passed
+  dau_csv_matches                    : passed
+  duckdb_marts_match                 : passed
+复核报告      : data\output\alt\verification_report.json

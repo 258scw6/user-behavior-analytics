@@ -1,0 +1,341 @@
+source_row_no,event_id,user_id,event_type,event_time,channel,reject_reason
+10401,,U000399,view,2026-09-22T10:24:36Z,mini_program,missing_required
+10402,,U000166,view,2026-09-11T13:10:13Z,app,missing_required
+10403,,U000774,submit,2026-09-13T05:25:05Z,app,missing_required
+10404,,U000149,click,2026-09-30T13:19:27Z,app,missing_required
+10405,,U000451,search,2026-09-16T06:43:50Z,app,missing_required
+10406,,U001402,view,2026-09-23T11:39:03Z,web,missing_required
+10407,,U000809,search,2026-09-20T11:55:49Z,app,missing_required
+10408,,U000276,click,2026-09-15T08:36:08Z,web,missing_required
+10409,,U000133,search,2026-09-11T00:50:07Z,app,missing_required
+10410,,U000046,submit,2026-09-12T14:52:22Z,web,missing_required
+10411,,U000619,view,2026-09-29T07:23:53Z,web,missing_required
+10412,,U001166,click,2026-09-30T14:01:17Z,app,missing_required
+10413,,U000375,view,2026-09-04T14:03:53Z,mini_program,missing_required
+10414,,U000054,click,2026-09-24T05:31:33Z,mini_program,missing_required
+10415,,U000301,favorite,2026-09-17T02:34:35Z,app,missing_required
+10416,,U001426,view,2026-09-09T09:46:05Z,web,missing_required
+10417,,U000385,click,2026-09-22T05:21:49Z,app,missing_required
+10418,,U000261,view,2026-09-18T13:39:59Z,app,missing_required
+10419,,U000746,view,2026-09-27T01:14:17Z,web,missing_required
+10420,,U001053,view,2026-09-25T13:19:08Z,app,missing_required
+10421,E000000010021,,share,2026-09-24T14:18:30Z,web,missing_required
+10422,E000000010022,,view,2026-09-03T04:26:45Z,web,missing_required
+10423,E000000010023,,click,2026-09-26T13:17:13Z,mini_program,missing_required
+10424,E000000010024,,view,2026-09-14T00:47:03Z,app,missing_required
+10425,E000000010025,,click,2026-09-11T18:44:56Z,app,missing_required
+10426,E000000010026,,click,2026-09-19T04:40:21Z,app,missing_required
+10427,E000000010027,,search,2026-09-26T04:20:18Z,app,missing_required
+10428,E000000010028,,click,2026-09-06T00:39:50Z,web,missing_required
+10429,E000000010029,,search,2026-09-21T07:41:18Z,app,missing_required
+10430,E000000010030,,share,2026-09-01T04:06:08Z,web,missing_required
+10431,E000000010031,,search,2026-09-22T23:05:23Z,app,missing_required
+10432,E000000010032,,view,2026-09-28T12:20:28Z,web,missing_required
+10433,E000000010033,,search,2026-09-04T12:18:25Z,mini_program,missing_required
+10434,E000000010034,,submit,2026-09-10T03:26:55Z,app,missing_required
+10435,E000000010035,,submit,2026-09-28T04:30:02Z,app,missing_required
+10436,E000000010036,,search,2026-09-04T03:07:02Z,app,missing_required
+10437,E000000010037,,view,2026-09-24T23:12:22Z,web,missing_required
+10438,E000000010038,,view,2026-09-13T07:42:07Z,web,missing_required
+10439,E000000010039,,share,2026-09-10T12:04:32Z,app,missing_required
+10440,E000000010040,,submit,2026-09-22T13:36:41Z,web,missing_required
+10441,E000000010041,,view,2026-09-15T09:12:32Z,web,missing_required
+10442,E000000010042,,share,2026-09-19T13:42:15Z,app,missing_required
+10443,E000000010043,,search,2026-09-28T08:55:44Z,app,missing_required
+10444,E000000010044,,search,2026-09-10T11:00:20Z,web,missing_required
+10445,E000000010045,,view,2026-09-05T03:56:04Z,app,missing_required
+10446,E000000010046,,click,2026-09-07T22:54:22Z,app,missing_required
+10447,E000000010047,,search,2026-09-22T09:29:24Z,web,missing_required
+10448,E000000010048,,search,2026-09-19T16:36:52Z,web,missing_required
+10449,E000000010049,,view,2026-09-27T14:18:28Z,web,missing_required
+10450,E000000010050,,view,2026-09-15T03:39:21Z,web,missing_required
+10451,E000000010051,,view,2026-09-22T05:47:47Z,web,missing_required
+10452,E000000010052,,view,2026-09-30T04:18:53Z,web,missing_required
+10453,E000000010053,,view,2026-09-19T03:08:27Z,app,missing_required
+10454,E000000010054,,view,2026-09-08T12:03:41Z,app,missing_required
+10455,E000000010055,,view,2026-09-27T03:14:10Z,web,missing_required
+10456,E000000010056,,search,2026-09-11T03:26:43Z,web,missing_required
+10457,E000000010057,,share,2026-09-17T10:56:57Z,mini_program,missing_required
+10458,E000000010058,,share,2026-09-08T06:10:32Z,app,missing_required
+10459,E000000010059,,search,2026-09-21T07:44:02Z,mini_program,missing_required
+10460,E000000010060,,search,2026-09-27T04:41:29Z,app,missing_required
+10461,E000000010061,,share,2026-09-02T07:17:56Z,app,missing_required
+10462,E000000010062,,click,2026-09-11T12:29:45Z,app,missing_required
+10463,E000000010063,,view,2026-09-24T19:27:08Z,app,missing_required
+10464,E000000010064,,search,2026-09-28T10:21:22Z,app,missing_required
+10465,E000000010065,,view,2026-09-01T04:13:29Z,web,missing_required
+10466,E000000010066,,view,2026-09-18T12:04:34Z,app,missing_required
+10467,E000000010067,,share,2026-09-13T02:57:51Z,mini_program,missing_required
+10468,E000000010068,,submit,2026-09-12T09:59:46Z,mini_program,missing_required
+10469,E000000010069,,view,2026-09-27T19:00:52Z,app,missing_required
+10470,E000000010070,,favorite,2026-09-15T08:40:25Z,app,missing_required
+10471,E000000010071,,share,2026-09-09T06:32:52Z,mini_program,missing_required
+10472,E000000010072,,search,2026-09-21T03:54:20Z,mini_program,missing_required
+10473,E000000010073,,view,2026-09-06T17:38:42Z,mini_program,missing_required
+10474,E000000010074,,click,2026-09-09T13:59:45Z,app,missing_required
+10475,E000000010075,,view,2026-09-11T12:58:42Z,app,missing_required
+10476,E000000010076,,share,2026-09-05T04:18:27Z,app,missing_required
+10477,E000000010077,,view,2026-09-04T11:14:04Z,web,missing_required
+10478,E000000010078,,view,2026-09-13T13:07:50Z,web,missing_required
+10479,E000000010079,,click,2026-09-08T11:24:17Z,app,missing_required
+10480,E000000010080,,search,2026-09-12T04:13:27Z,mini_program,missing_required
+10481,E000000010081,,click,2026-09-10T06:58:05Z,app,missing_required
+10482,E000000010082,,search,2026-09-11T04:49:09Z,app,missing_required
+10483,E000000010083,,share,2026-09-27T03:17:33Z,app,missing_required
+10484,E000000010084,,click,2026-09-29T13:26:07Z,web,missing_required
+10485,E000000010085,,view,2026-09-23T09:45:41Z,mini_program,missing_required
+10486,E000000010086,,view,2026-09-19T11:18:27Z,app,missing_required
+10487,E000000010087,,search,2026-09-27T03:53:55Z,app,missing_required
+10488,E000000010088,,view,2026-09-07T11:53:55Z,app,missing_required
+10489,E000000010089,,click,2026-09-06T04:20:16Z,web,missing_required
+10490,E000000010090,,view,2026-09-02T12:26:14Z,web,missing_required
+10491,E000000010091,,search,2026-09-11T13:31:42Z,web,missing_required
+10492,E000000010092,,search,2026-09-12T06:31:26Z,app,missing_required
+10493,E000000010093,,submit,2026-09-13T06:39:39Z,web,missing_required
+10494,E000000010094,,favorite,2026-09-16T21:07:34Z,web,missing_required
+10495,E000000010095,,search,2026-09-15T06:52:39Z,app,missing_required
+10496,E000000010096,,share,2026-09-13T05:50:23Z,app,missing_required
+10497,E000000010097,,search,2026-09-12T13:14:59Z,web,missing_required
+10498,E000000010098,,view,2026-09-10T09:59:18Z,app,missing_required
+10499,E000000010099,,click,2026-09-19T09:42:08Z,web,missing_required
+10500,E000000010100,,click,2026-09-17T00:33:14Z,web,missing_required
+10501,E000000010101,U-1001,click,2026-09-20T04:47:02Z,mini_program,invalid_user_id
+10502,E000000010102,U12345,search,2026-09-26T12:34:47Z,app,invalid_user_id
+10503,E000000010103,U-1001,view,2026-09-24T12:47:25Z,app,invalid_user_id
+10504,E000000010104,ROBOT_01,favorite,2026-09-02T00:34:50Z,web,invalid_user_id
+10505,E000000010105,U12345,view,2026-09-05T15:18:32Z,app,invalid_user_id
+10506,E000000010106,SYS0001,share,2026-09-20T13:33:46Z,web,invalid_user_id
+10507,E000000010107,U-1001,click,2026-09-12T05:43:23Z,web,invalid_user_id
+10508,E000000010108,U-1001,search,2026-09-29T01:23:59Z,app,invalid_user_id
+10509,E000000010109,U-1001,view,2026-09-22T05:10:43Z,app,invalid_user_id
+10510,E000000010110,SYS0001,favorite,2026-09-21T02:20:45Z,web,invalid_user_id
+10511,E000000010111,U-1001,click,2026-09-07T10:00:10Z,app,invalid_user_id
+10512,E000000010112,U12345,view,2026-09-20T08:47:24Z,app,invalid_user_id
+10513,E000000010113,U12345,share,2026-09-16T15:48:21Z,web,invalid_user_id
+10514,E000000010114,SYS0001,view,2026-09-27T00:41:38Z,web,invalid_user_id
+10515,E000000010115,U-1001,search,2026-09-05T06:28:51Z,app,invalid_user_id
+10516,E000000010116,U-1001,view,2026-09-20T23:22:09Z,app,invalid_user_id
+10517,E000000010117,U-1001,favorite,2026-09-21T04:56:29Z,web,invalid_user_id
+10518,E000000010118,U-1001,search,2026-09-03T12:40:54Z,mini_program,invalid_user_id
+10519,E000000010119,U-1001,submit,2026-09-16T12:59:24Z,web,invalid_user_id
+10520,E000000010120,ROBOT_01,search,2026-09-10T04:16:27Z,mini_program,invalid_user_id
+10521,E000000010121,U-1001,search,2026-09-19T15:59:32Z,mini_program,invalid_user_id
+10522,E000000010122,SYS0001,search,2026-09-12T20:38:45Z,web,invalid_user_id
+10523,E000000010123,SYS0001,click,2026-09-19T11:30:17Z,app,invalid_user_id
+10524,E000000010124,U-1001,view,2026-09-06T14:31:38Z,app,invalid_user_id
+10525,E000000010125,SYS0001,click,2026-09-08T10:28:15Z,app,invalid_user_id
+10526,E000000010126,U12345,view,2026-09-15T12:37:44Z,app,invalid_user_id
+10527,E000000010127,ROBOT_01,view,2026-09-05T16:18:03Z,web,invalid_user_id
+10528,E000000010128,U-1001,view,2026-09-25T10:40:34Z,mini_program,invalid_user_id
+10529,E000000010129,U12345,search,2026-09-14T03:40:46Z,mini_program,invalid_user_id
+10530,E000000010130,ROBOT_01,search,2026-09-27T00:18:16Z,web,invalid_user_id
+10531,E000000010131,U12345,submit,2026-09-10T06:40:53Z,mini_program,invalid_user_id
+10532,E000000010132,U-1001,view,2026-09-29T01:23:29Z,mini_program,invalid_user_id
+10533,E000000010133,U12345,search,2026-09-24T17:01:39Z,web,invalid_user_id
+10534,E000000010134,SYS0001,search,2026-09-08T11:31:28Z,web,invalid_user_id
+10535,E000000010135,ROBOT_01,click,2026-09-30T06:23:16Z,app,invalid_user_id
+10536,E000000010136,ROBOT_01,view,2026-09-21T17:51:14Z,app,invalid_user_id
+10537,E000000010137,U-1001,click,2026-09-26T11:57:29Z,web,invalid_user_id
+10538,E000000010138,ROBOT_01,view,2026-09-15T13:47:57Z,web,invalid_user_id
+10539,E000000010139,U12345,submit,2026-09-28T11:22:53Z,app,invalid_user_id
+10540,E000000010140,U12345,search,2026-09-26T11:34:08Z,app,invalid_user_id
+10541,E000000010141,U000480,unknown_action,2026-09-01T07:58:17Z,app,invalid_event_type
+10542,E000000010142,U000713,ghost_event,2026-09-27T18:41:15Z,mini_program,invalid_event_type
+10543,E000000010143,U000926,unknown_action,2026-09-14T01:26:55Z,app,invalid_event_type
+10544,E000000010144,U000910,ghost_event,2026-09-02T11:43:44Z,app,invalid_event_type
+10545,E000000010145,U000432,unknown_action,2026-09-08T07:38:29Z,mini_program,invalid_event_type
+10546,E000000010146,U000950,unknown_action,2026-09-23T07:51:44Z,mini_program,invalid_event_type
+10547,E000000010147,U001097,ghost_event,2026-09-05T11:15:35Z,app,invalid_event_type
+10548,E000000010148,U001472,unknown_action,2026-09-02T14:36:20Z,web,invalid_event_type
+10549,E000000010149,U001433,unknown_action,2026-09-16T00:04:28Z,web,invalid_event_type
+10550,E000000010150,U000028,ghost_event,2026-09-25T00:14:47Z,app,invalid_event_type
+10551,E000000010151,U001110,ghost_event,2026-09-10T08:01:39Z,app,invalid_event_type
+10552,E000000010152,U000455,unknown_action,2026-09-17T14:10:37Z,app,invalid_event_type
+10553,E000000010153,U000403,ghost_event,2026-09-06T11:13:34Z,app,invalid_event_type
+10554,E000000010154,U001134,unknown_action,2026-09-01T23:32:22Z,mini_program,invalid_event_type
+10555,E000000010155,U000971,unknown_action,2026-09-04T14:23:55Z,app,invalid_event_type
+10556,E000000010156,U001418,ghost_event,2026-09-27T03:44:01Z,web,invalid_event_type
+10557,E000000010157,U000613,ghost_event,2026-09-10T04:50:55Z,mini_program,invalid_event_type
+10558,E000000010158,U000495,unknown_action,2026-09-02T08:46:49Z,web,invalid_event_type
+10559,E000000010159,U000691,unknown_action,2026-09-06T14:01:13Z,app,invalid_event_type
+10560,E000000010160,U000751,unknown_action,2026-09-27T14:20:50Z,app,invalid_event_type
+10561,E000000010161,U000211,unknown_action,2026-09-07T17:19:30Z,web,invalid_event_type
+10562,E000000010162,U001255,ghost_event,2026-08-31T23:57:41Z,mini_program,invalid_event_type
+10563,E000000010163,U000087,unknown_action,2026-09-16T12:37:57Z,app,invalid_event_type
+10564,E000000010164,U001140,ghost_event,2026-09-18T06:57:53Z,app,invalid_event_type
+10565,E000000010165,U000142,unknown_action,2026-09-12T10:54:13Z,app,invalid_event_type
+10566,E000000010166,U000563,ghost_event,2026-09-28T23:01:40Z,web,invalid_event_type
+10567,E000000010167,U000324,unknown_action,2026-09-09T13:38:41Z,app,invalid_event_type
+10568,E000000010168,U000718,ghost_event,2026-09-10T14:42:11Z,mini_program,invalid_event_type
+10569,E000000010169,U001375,ghost_event,2026-09-25T02:28:24Z,web,invalid_event_type
+10570,E000000010170,U000050,unknown_action,2026-09-29T01:50:54Z,app,invalid_event_type
+10571,E000000010171,U000982,unknown_action,2026-09-07T15:27:41Z,mini_program,invalid_event_type
+10572,E000000010172,U001028,unknown_action,2026-09-13T02:04:34Z,mini_program,invalid_event_type
+10573,E000000010173,U000755,ghost_event,2026-09-03T10:56:13Z,app,invalid_event_type
+10574,E000000010174,U000641,ghost_event,2026-09-04T12:50:45Z,web,invalid_event_type
+10575,E000000010175,U000049,ghost_event,2026-09-23T03:01:49Z,app,invalid_event_type
+10576,E000000010176,U000420,unknown_action,2026-09-05T11:43:45Z,app,invalid_event_type
+10577,E000000010177,U001465,ghost_event,2026-09-24T04:23:21Z,app,invalid_event_type
+10578,E000000010178,U000373,ghost_event,2026-09-01T08:11:53Z,app,invalid_event_type
+10579,E000000010179,U000742,ghost_event,2026-09-08T11:24:10Z,app,invalid_event_type
+10580,E000000010180,U000440,ghost_event,2026-09-11T14:21:28Z,mini_program,invalid_event_type
+10581,E000000010181,U000777,ghost_event,2026-09-21T13:12:57Z,mini_program,invalid_event_type
+10582,E000000010182,U000927,ghost_event,2026-09-10T12:15:57Z,web,invalid_event_type
+10583,E000000010183,U000363,ghost_event,2026-09-03T11:17:17Z,web,invalid_event_type
+10584,E000000010184,U001028,ghost_event,2026-09-30T02:47:33Z,app,invalid_event_type
+10585,E000000010185,U000331,ghost_event,2026-09-03T13:37:02Z,app,invalid_event_type
+10586,E000000010186,U000924,unknown_action,2026-09-27T17:47:27Z,web,invalid_event_type
+10587,E000000010187,U000908,ghost_event,2026-09-14T03:15:15Z,app,invalid_event_type
+10588,E000000010188,U000309,ghost_event,2026-09-17T22:57:29Z,app,invalid_event_type
+10589,E000000010189,U001408,ghost_event,2026-09-22T03:50:03Z,app,invalid_event_type
+10590,E000000010190,U000137,unknown_action,2026-09-18T01:06:33Z,app,invalid_event_type
+10591,E000000010191,U000801,ghost_event,2026-09-24T23:06:47Z,web,invalid_event_type
+10592,E000000010192,U000874,unknown_action,2026-09-23T21:31:37Z,mini_program,invalid_event_type
+10593,E000000010193,U000159,unknown_action,2026-08-31T23:35:26Z,web,invalid_event_type
+10594,E000000010194,U001109,ghost_event,2026-09-28T11:22:11Z,app,invalid_event_type
+10595,E000000010195,U001427,ghost_event,2026-09-28T03:47:40Z,app,invalid_event_type
+10596,E000000010196,U000742,ghost_event,2026-09-06T12:39:57Z,mini_program,invalid_event_type
+10597,E000000010197,U001129,unknown_action,2026-09-29T09:06:15Z,web,invalid_event_type
+10598,E000000010198,U001140,ghost_event,2026-09-08T15:22:43Z,web,invalid_event_type
+10599,E000000010199,U000757,unknown_action,2026-09-22T04:56:51Z,web,invalid_event_type
+10600,E000000010200,U001494,unknown_action,2026-09-26T01:04:15Z,app,invalid_event_type
+10601,E000000010201,U001112,ghost_event,2026-09-05T15:36:17Z,app,invalid_event_type
+10602,E000000010202,U000383,unknown_action,2026-09-12T08:28:35Z,app,invalid_event_type
+10603,E000000010203,U001254,ghost_event,2026-09-29T02:18:16Z,app,invalid_event_type
+10604,E000000010204,U001046,ghost_event,2026-09-08T14:45:15Z,app,invalid_event_type
+10605,E000000010205,U001448,unknown_action,2026-09-18T14:20:57Z,mini_program,invalid_event_type
+10606,E000000010206,U000803,unknown_action,2026-09-09T13:59:35Z,mini_program,invalid_event_type
+10607,E000000010207,U000642,unknown_action,2026-09-12T02:14:16Z,app,invalid_event_type
+10608,E000000010208,U001218,unknown_action,2026-09-28T18:03:33Z,app,invalid_event_type
+10609,E000000010209,U000973,unknown_action,2026-09-30T10:16:30Z,web,invalid_event_type
+10610,E000000010210,U000509,unknown_action,2026-09-11T03:34:28Z,app,invalid_event_type
+10611,E000000010211,U001386,search,2026-09-01 10:00:00,app,invalid_timestamp
+10612,E000000010212,U000067,view,2026-09-01 10:00:00,web,invalid_timestamp
+10613,E000000010213,U001463,click,not-a-timestamp,app,invalid_timestamp
+10614,E000000010214,U001393,click,2026-02-30T10:00:00Z,app,invalid_timestamp
+10615,E000000010215,U000744,view,not-a-timestamp,mini_program,invalid_timestamp
+10616,E000000010216,U000290,view,2026-09-01 10:00:00,mini_program,invalid_timestamp
+10617,E000000010217,U000557,search,2026-09-01 10:00:00,web,invalid_timestamp
+10618,E000000010218,U001447,view,2026-09-01 10:00:00,app,invalid_timestamp
+10619,E000000010219,U001492,view,2026-02-30T10:00:00Z,web,invalid_timestamp
+10620,E000000010220,U000154,click,not-a-timestamp,app,invalid_timestamp
+10621,E000000010221,U000797,view,2026-09-01 10:00:00,app,invalid_timestamp
+10622,E000000010222,U001090,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10623,E000000010223,U001471,click,2026-09-01 10:00:00,app,invalid_timestamp
+10624,E000000010224,U000441,favorite,2026-02-30T10:00:00Z,app,invalid_timestamp
+10625,E000000010225,U001129,search,not-a-timestamp,app,invalid_timestamp
+10626,E000000010226,U000971,view,not-a-timestamp,app,invalid_timestamp
+10627,E000000010227,U000515,search,not-a-timestamp,web,invalid_timestamp
+10628,E000000010228,U000361,click,not-a-timestamp,web,invalid_timestamp
+10629,E000000010229,U001204,search,2026-09-01 10:00:00,web,invalid_timestamp
+10630,E000000010230,U001057,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10631,E000000010231,U000218,view,2026-09-01 10:00:00,app,invalid_timestamp
+10632,E000000010232,U000947,search,not-a-timestamp,web,invalid_timestamp
+10633,E000000010233,U000279,view,2026-09-01 10:00:00,app,invalid_timestamp
+10634,E000000010234,U000557,view,not-a-timestamp,app,invalid_timestamp
+10635,E000000010235,U000338,submit,2026-02-30T10:00:00Z,app,invalid_timestamp
+10636,E000000010236,U001188,share,not-a-timestamp,app,invalid_timestamp
+10637,E000000010237,U000099,view,2026-09-01 10:00:00,mini_program,invalid_timestamp
+10638,E000000010238,U000673,view,not-a-timestamp,app,invalid_timestamp
+10639,E000000010239,U001300,search,2026-02-30T10:00:00Z,web,invalid_timestamp
+10640,E000000010240,U000518,view,2026-09-01 10:00:00,app,invalid_timestamp
+10641,E000000010241,U000378,view,2026-09-01 10:00:00,web,invalid_timestamp
+10642,E000000010242,U000658,click,2026-09-01 10:00:00,app,invalid_timestamp
+10643,E000000010243,U000469,view,not-a-timestamp,app,invalid_timestamp
+10644,E000000010244,U001174,search,not-a-timestamp,app,invalid_timestamp
+10645,E000000010245,U000220,click,not-a-timestamp,app,invalid_timestamp
+10646,E000000010246,U001023,favorite,2026-09-01 10:00:00,app,invalid_timestamp
+10647,E000000010247,U001238,search,2026-09-01 10:00:00,app,invalid_timestamp
+10648,E000000010248,U000209,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10649,E000000010249,U001435,view,not-a-timestamp,web,invalid_timestamp
+10650,E000000010250,U001427,view,2026-02-30T10:00:00Z,web,invalid_timestamp
+10651,E000000010251,U000052,share,2026-09-01 10:00:00,app,invalid_timestamp
+10652,E000000010252,U001396,share,2026-09-01 10:00:00,app,invalid_timestamp
+10653,E000000010253,U001301,click,not-a-timestamp,app,invalid_timestamp
+10654,E000000010254,U000749,view,not-a-timestamp,web,invalid_timestamp
+10655,E000000010255,U000897,view,not-a-timestamp,web,invalid_timestamp
+10656,E000000010256,U000685,favorite,2026-09-01 10:00:00,web,invalid_timestamp
+10657,E000000010257,U000444,view,not-a-timestamp,mini_program,invalid_timestamp
+10658,E000000010258,U000266,search,2026-02-30T10:00:00Z,app,invalid_timestamp
+10659,E000000010259,U001306,search,not-a-timestamp,app,invalid_timestamp
+10660,E000000010260,U001388,share,2026-02-30T10:00:00Z,app,invalid_timestamp
+10661,E000000010261,U001270,search,2026-02-30T10:00:00Z,app,invalid_timestamp
+10662,E000000010262,U001135,view,not-a-timestamp,app,invalid_timestamp
+10663,E000000010263,U001238,view,not-a-timestamp,app,invalid_timestamp
+10664,E000000010264,U000789,search,2026-09-01 10:00:00,app,invalid_timestamp
+10665,E000000010265,U000877,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10666,E000000010266,U000383,view,not-a-timestamp,app,invalid_timestamp
+10667,E000000010267,U000514,view,2026-09-01 10:00:00,web,invalid_timestamp
+10668,E000000010268,U001336,view,not-a-timestamp,web,invalid_timestamp
+10669,E000000010269,U001109,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10670,E000000010270,U000231,search,2026-09-01 10:00:00,app,invalid_timestamp
+10671,E000000010271,U000215,search,2026-09-01 10:00:00,mini_program,invalid_timestamp
+10672,E000000010272,U000119,search,not-a-timestamp,app,invalid_timestamp
+10673,E000000010273,U000912,view,not-a-timestamp,mini_program,invalid_timestamp
+10674,E000000010274,U001100,share,not-a-timestamp,app,invalid_timestamp
+10675,E000000010275,U000431,search,2026-09-01 10:00:00,web,invalid_timestamp
+10676,E000000010276,U001265,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10677,E000000010277,U000660,view,not-a-timestamp,web,invalid_timestamp
+10678,E000000010278,U001205,share,not-a-timestamp,mini_program,invalid_timestamp
+10679,E000000010279,U001222,view,2026-09-01 10:00:00,app,invalid_timestamp
+10680,E000000010280,U000327,share,2026-09-01 10:00:00,app,invalid_timestamp
+10681,E000000010281,U000038,click,2026-09-01 10:00:00,mini_program,invalid_timestamp
+10682,E000000010282,U000187,view,2026-09-01 10:00:00,app,invalid_timestamp
+10683,E000000010283,U001392,view,2026-09-01 10:00:00,app,invalid_timestamp
+10684,E000000010284,U000085,view,not-a-timestamp,web,invalid_timestamp
+10685,E000000010285,U000549,search,2026-02-30T10:00:00Z,app,invalid_timestamp
+10686,E000000010286,U000742,view,2026-09-01 10:00:00,web,invalid_timestamp
+10687,E000000010287,U001099,search,not-a-timestamp,app,invalid_timestamp
+10688,E000000010288,U000484,share,2026-02-30T10:00:00Z,mini_program,invalid_timestamp
+10689,E000000010289,U001422,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10690,E000000010290,U001016,favorite,2026-09-01 10:00:00,web,invalid_timestamp
+10691,E000000010291,U000335,view,not-a-timestamp,app,invalid_timestamp
+10692,E000000010292,U000698,submit,2026-02-30T10:00:00Z,app,invalid_timestamp
+10693,E000000010293,U000664,view,2026-02-30T10:00:00Z,app,invalid_timestamp
+10694,E000000010294,U001065,view,2026-09-01 10:00:00,app,invalid_timestamp
+10695,E000000010295,U000065,view,not-a-timestamp,app,invalid_timestamp
+10696,E000000010296,U000065,click,2026-09-01 10:00:00,mini_program,invalid_timestamp
+10697,E000000010297,U000663,view,2026-09-01 10:00:00,mini_program,invalid_timestamp
+10698,E000000010298,U001200,search,not-a-timestamp,web,invalid_timestamp
+10699,E000000010299,U001270,view,not-a-timestamp,web,invalid_timestamp
+10700,E000000010300,U000288,click,2026-02-30T10:00:00Z,mini_program,invalid_timestamp
+10701,E000000010301,U000677,search,2026-08-30T21:24:00Z,app,out_of_window
+10702,E000000010302,U000634,view,2026-09-30T21:27:00Z,app,out_of_window
+10703,E000000010303,U000526,search,2026-08-31T12:06:00Z,web,out_of_window
+10704,E000000010304,U001161,search,2026-10-01T05:44:00Z,app,out_of_window
+10705,E000000010305,U000339,share,2026-08-31T08:08:00Z,app,out_of_window
+10706,E000000010306,U001296,view,2026-10-01T01:47:00Z,mini_program,out_of_window
+10707,E000000010307,U000056,view,2026-08-30T23:10:00Z,app,out_of_window
+10708,E000000010308,U000018,submit,2026-10-01T09:56:00Z,app,out_of_window
+10709,E000000010309,U000418,click,2026-08-31T05:28:00Z,web,out_of_window
+10710,E000000010310,U000635,favorite,2026-09-30T22:56:00Z,web,out_of_window
+10711,E000000010311,U001242,favorite,2026-08-31T09:57:00Z,app,out_of_window
+10712,E000000010312,U000026,click,2026-10-01T05:51:00Z,mini_program,out_of_window
+10713,E000000010313,U001338,favorite,2026-08-31T02:28:00Z,web,out_of_window
+10714,E000000010314,U000280,view,2026-10-01T05:17:00Z,web,out_of_window
+10715,E000000010315,U000820,submit,2026-08-31T06:08:00Z,app,out_of_window
+10716,E000000010316,U001428,click,2026-09-30T19:44:00Z,app,out_of_window
+10717,E000000010317,U001066,click,2026-08-31T07:10:00Z,web,out_of_window
+10718,E000000010318,U000589,view,2026-10-01T11:35:00Z,mini_program,out_of_window
+10719,E000000010319,U001217,favorite,2026-08-31T14:10:00Z,web,out_of_window
+10720,E000000010320,U000123,view,2026-10-01T06:25:00Z,app,out_of_window
+10721,E000000010321,U001124,search,2026-08-30T20:31:00Z,web,out_of_window
+10722,E000000010322,U001153,favorite,2026-10-01T11:09:00Z,web,out_of_window
+10723,E000000010323,U001367,share,2026-08-31T10:42:00Z,web,out_of_window
+10724,E000000010324,U000903,view,2026-10-01T11:03:00Z,web,out_of_window
+10725,E000000010325,U001093,search,2026-08-30T18:11:00Z,app,out_of_window
+10726,E000000010326,U000392,view,2026-10-01T02:04:00Z,app,out_of_window
+10727,E000000010327,U000406,submit,2026-08-31T00:25:00Z,web,out_of_window
+10728,E000000010328,U000256,search,2026-09-30T16:30:00Z,app,out_of_window
+10729,E000000010329,U001461,view,2026-08-30T20:56:00Z,app,out_of_window
+10730,E000000010330,U001371,search,2026-10-01T05:26:00Z,app,out_of_window
+10731,E000000010331,U000154,share,2026-08-30T21:11:00Z,app,out_of_window
+10732,E000000010332,U000581,search,2026-10-01T03:27:00Z,mini_program,out_of_window
+10733,E000000010333,U000336,view,2026-08-30T23:26:00Z,web,out_of_window
+10734,E000000010334,U000734,view,2026-10-01T06:26:00Z,app,out_of_window
+10735,E000000010335,U000717,view,2026-08-31T11:00:00Z,web,out_of_window
+10736,E000000010336,U001249,view,2026-10-01T07:48:00Z,app,out_of_window
+10737,E000000010337,U000244,view,2026-08-31T04:02:00Z,app,out_of_window
+10738,E000000010338,U001221,share,2026-10-01T00:57:00Z,app,out_of_window
+10739,E000000010339,U001105,view,2026-08-31T03:02:00Z,app,out_of_window
+10740,E000000010340,U000205,search,2026-10-01T09:22:00Z,app,out_of_window

@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "base_url": "http://127.0.0.1:8000",
+  "checks": {
+    "page_loaded": true,
+    "title": "流析 · 用户行为分析驾驶舱｜2026.09.01–2026.09.30",
+    "initial_range": "2026.09.01 — 2026.09.30 · 30 个自然日",
+    "initial_kpis_match": true,
+    "quality_scope_labelled_global": true,
+    "initial_nav_is_overview": true,
+    "chart_counts": {
+      "dau_svg": 1,
+      "daily_table_rows": 30,
+      "type_legend_items": 6,
+      "hourly_bars": 24,
+      "channel_rows": 3,
+      "reason_rows": 5
+    },
+    "tooltip_visible": true,
+    "tooltip_contains_dau": true,
+    "tooltip_sample": "2026年9月16日 · 周三 | 日活跃用户 | 7,098 | 有效事件数 | 31,384 | 人均事件数 | 4.42",
+    "last7_range": "2026.09.24 — 2026.09.30 · 7 个自然日",
+    "last7_active_button": "近 7 日",
+    "last7_dom": {
+      "avg": "7,165",
+      "events": "235,094",
+      "table_rows": 7
+    },
+    "last7_kpis_match": true,
+    "last7_global_quality_stays_full_and_labelled": true,
+    "custom_range": "2026.09.10 — 2026.09.20 · 11 个自然日",
+    "download_name": "dau_2026-09-10_2026-09-20.csv",
+    "download_rows": 11,
+    "download_matches_dashboard_payload": true,
+    "quality_nav_active": true,
+    "final_range": "2026.09.01 — 2026.09.30 · 30 个自然日",
+    "console_error_count": 0,
+    "page_error_count": 0
+  },
+  "screenshots": [
+    "docs\\evidence\\screenshots\\dashboard_overview_1m.png",
+    "docs\\evidence\\screenshots\\dashboard_full_1m.png",
+    "docs\\evidence\\screenshots\\dashboard_last7_1m.png",
+    "docs\\evidence\\screenshots\\dashboard_quality_1m.png"
+  ],
+  "console_errors": [],
+  "page_errors": []
+}

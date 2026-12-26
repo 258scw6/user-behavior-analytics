@@ -1,0 +1,30 @@
+﻿[generate] 100,000 base events ...
+  raw_rows=107,400 raw_mb=5.57 generation=0.478s
+[etl] 100,000 x 3 ...
+  run 1/3: 0.658s (pipeline-reported 0.513s)
+  run 2/3: 0.643s (pipeline-reported 0.508s)
+  run 3/3: 0.630s (pipeline-reported 0.478s)
+[verify] independent pure-Python recalculation ...
+  verification=passed in 0.411s
+  median=0.643s raw_rows/s=167,030
+[generate] 500,000 base events ...
+  raw_rows=537,000 raw_mb=27.85 generation=2.418s
+[etl] 500,000 x 3 ...
+  run 1/3: 1.440s (pipeline-reported 1.321s)
+  run 2/3: 1.382s (pipeline-reported 1.277s)
+  run 3/3: 1.395s (pipeline-reported 1.281s)
+[verify] independent pure-Python recalculation ...
+  verification=passed in 2.048s
+  median=1.395s raw_rows/s=384,946
+[generate] 1,000,000 base events ...
+  raw_rows=1,074,000 raw_mb=55.70 generation=4.947s
+[etl] 1,000,000 x 3 ...
+  run 1/3: 2.307s (pipeline-reported 2.124s)
+  run 2/3: 2.375s (pipeline-reported 2.197s)
+  run 3/3: 2.628s (pipeline-reported 2.446s)
+[verify] independent pure-Python recalculation ...
+  verification=passed in 3.868s
+  median=2.375s raw_rows/s=452,211
+DONE
+JSON: D:\实训\user-behavior-analytics\docs\evidence\benchmark_results.json
+MD  : D:\实训\user-behavior-analytics\docs\evidence\benchmark_table.md

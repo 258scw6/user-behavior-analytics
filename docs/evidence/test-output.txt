@@ -1,0 +1,30 @@
+﻿test_demo_generate_and_run_work_from_cli (tests.test_cli.CliTests.test_demo_generate_and_run_work_from_cli) ... ok
+test_errors_return_nonzero_with_actionable_messages (tests.test_cli.CliTests.test_errors_return_nonzero_with_actionable_messages) ... ok
+test_generate_is_deterministic_and_manifest_is_written (tests.test_cli.CliTests.test_generate_is_deterministic_and_manifest_is_written) ... ok
+test_version_string (tests.test_cli.CliTests.test_version_string) ... ok
+test_different_seed_changes_payload (tests.test_generator.GeneratorTests.test_different_seed_changes_payload) ... ok
+test_injected_counts_are_exact_and_observable_in_csv (tests.test_generator.GeneratorTests.test_injected_counts_are_exact_and_observable_in_csv) ... ok
+test_invalid_parameters_raise_generator_error (tests.test_generator.GeneratorTests.test_invalid_parameters_raise_generator_error) ... ok
+test_same_seed_is_byte_for_byte_reproducible (tests.test_generator.GeneratorTests.test_same_seed_is_byte_for_byte_reproducible) ... ok
+test_zero_injection_rates_gives_only_clean_unique_base_events (tests.test_generator.GeneratorTests.test_zero_injection_rates_gives_only_clean_unique_base_events) ... ok
+test_failed_export_rolls_back_marts_and_leaves_previous_run_visible (tests.test_pipeline.PipelineIntegrationTests.test_failed_export_rolls_back_marts_and_leaves_previous_run_visible) ... ok
+test_full_run_matches_generator_expectations_and_conserves_rows (tests.test_pipeline.PipelineIntegrationTests.test_full_run_matches_generator_expectations_and_conserves_rows) ... ok
+test_invalid_inputs_fail_cleanly (tests.test_pipeline.PipelineIntegrationTests.test_invalid_inputs_fail_cleanly) ... ok
+test_rerun_keeps_history_but_business_result_is_idempotent (tests.test_pipeline.PipelineIntegrationTests.test_rerun_keeps_history_but_business_result_is_idempotent) ... ok
+test_cleaning_normalisation_rejection_priority_and_audit_table (tests.test_pipeline.PipelineMetricTests.test_cleaning_normalisation_rejection_priority_and_audit_table) ... ok
+test_dau_is_distinct_user_per_day_cross_day_counts_again_and_empty_day_is_zero (tests.test_pipeline.PipelineMetricTests.test_dau_is_distinct_user_per_day_cross_day_counts_again_and_empty_day_is_zero) ... ok
+test_duplicate_event_id_keeps_first_row_and_reports_conflicts (tests.test_pipeline.PipelineMetricTests.test_duplicate_event_id_keeps_first_row_and_reports_conflicts) ... ok
+test_timezone_boundaries_are_shanghai_local_days_and_facts_store_utc (tests.test_pipeline.PipelineMetricTests.test_timezone_boundaries_are_shanghai_local_days_and_facts_store_utc) ... ok
+test_missing_artifacts_raise_verification_error (tests.test_verifier.IndependentVerifierTests.test_missing_artifacts_raise_verification_error) ... ok
+test_python_recalculation_agrees_with_pipeline_exports_and_database (tests.test_verifier.IndependentVerifierTests.test_python_recalculation_agrees_with_pipeline_exports_and_database) ... ok
+test_python_rules_match_timezone_dedup_and_priority_on_handcrafted_rows (tests.test_verifier.IndependentVerifierTests.test_python_rules_match_timezone_dedup_and_priority_on_handcrafted_rows) ... ok
+test_tampered_export_is_detected (tests.test_verifier.IndependentVerifierTests.test_tampered_export_is_detected) ... ok
+test_dashboard_payload_matches_duckdb_marts_and_conservation (tests.test_web.DashboardServerTests.test_dashboard_payload_matches_duckdb_marts_and_conservation) ... ok
+test_static_assets_and_health_are_served_locally (tests.test_web.DashboardServerTests.test_static_assets_and_health_are_served_locally) ... ok
+test_unknown_path_is_404_and_missing_database_is_503 (tests.test_web.DashboardServerTests.test_unknown_path_is_404_and_missing_database_is_503) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 24 tests in 2.591s
+System.Management.Automation.RemoteException
+OK
+执行: python -m unittest discover -s tests -t . -v

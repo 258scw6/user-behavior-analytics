@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "verified_at_utc": "2026-12-26T01:12:22Z",
+  "run_id": "20261226T011221Z-045d793d",
+  "input_file": "data\\sample\\sample_events.csv",
+  "input_sha256": "e0a323b85f646af7263e5c2d37907392956a14e85c9bdc7953e82d913953825b",
+  "output_dir": "examples\\sample_run",
+  "database_checked": true,
+  "checks": {
+    "independent_python_recalculation": "passed",
+    "row_conservation": "passed",
+    "exported_json_matches": "passed",
+    "dau_csv_matches": "passed",
+    "duckdb_marts_match": "passed"
+  },
+  "computed_quality": {
+    "raw_rows": 10740,
+    "duplicate_rows_removed": 400,
+    "duplicate_event_ids": 400,
+    "conflicting_event_ids": 0,
+    "rejected_rows": 340,
+    "valid_events": 10000,
+    "valid_users": 1447,
+    "active_days": 30,
+    "reject_reason_counts": {
+      "missing_required": 100,
+      "invalid_user_id": 40,
+      "invalid_event_type": 70,
+      "invalid_timestamp": 90,
+      "out_of_window": 40
+    },
+    "valid_rate_percent": 93.11,
+    "duplicate_rate_percent": 3.72
+  },
+  "expected_daily_rows": 30,
+  "mismatches": []
+}

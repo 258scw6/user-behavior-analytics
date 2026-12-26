@@ -1,0 +1,17 @@
+Measured environment for v1.0.0 evidence (2026-12-26, Asia/Shanghai)
+
+Operating system : Windows 11, version 10.0.26300
+Platform string  : Windows-11-10.0.26300-SP0
+Architecture     : AMD64
+CPU              : AMD Ryzen 9 7845HX with Radeon Graphics
+Logical CPUs     : 24
+Physical memory  : 15.2 GiB total (reported by GlobalMemoryStatusEx)
+Storage          : local disk
+Python           : 3.14.6
+DuckDB           : 2.0.1 (only runtime third-party dependency)
+Git              : 2.47.3.windows.1
+Optional browser : Chromium for Testing 148.0.7778.96 via Playwright 1.66.1
+
+Notes:
+- Benchmark uses warm local file/OS cache; each size runs full ETL three times.
+- Timings are wall-clock measured on this machine only and are not a hardware-independent guarantee.
