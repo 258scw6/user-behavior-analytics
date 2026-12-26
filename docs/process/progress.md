@@ -21,7 +21,7 @@
 | 09:10 | M9 最终测试日志 | `python app.py test` 真跑：**Ran 24 tests in 2.591s — OK**；包括新增原子回滚测试 | [test-output.txt](../evidence/test-output.txt) |
 | 09:11 | M10 关键改动与文档化 | 仪表盘/CLI提交 `57ee40c`；关键UI修复独立提交 `771ae73`（父提交保留缺陷快照，真实5增3删diff）；补全设计/测试/AI/受控复测/README/样例 | [测试与实测报告](../evidence/test-report.md)、`git show 771ae73` |
 | 13:39–13:40 | M11 按最终提交要求精简界面底部 | 用户确认无需答辩、只交八类材料后，应用户要求移除侧栏底部“v1.0.0 / Python · DuckDB”和主区域底部“成功运行 run_id / 版本·环境·耗时·哈希”四个部分；真实 Chromium 复测与24项自动测试通过，截图与日志刷新；提交 `cd0d700` | `ui_smoke_report.json` 的 `footer_metadata_removed=true`、新截图、新 `test-output.txt` |
-| 13:54–13:57 | M12 按用户要求把默认数据改为10月实训窗口 | 生成器、pipeline、CLI、benchmark和浏览器脚本默认窗口统一为 **2026-10-12 起12天（至10-23）**；重建干净百万仓库、样例与受控复测；独立复核passed；24项测试2.560s OK；Chromium真实复测passed（默认12天/近7日/自定义10-14～10-20共7行导出）；截图与全部报告数字刷新为10月 | 最终run `20261226T055442Z-d6502b8c`、`demo_console.txt`、`verify_console.txt`、`ui_smoke_report.json`、`benchmark_results.json`、`test-report.md` |
+| 13:54–13:57 | M12 按用户要求把默认数据改为10月实训窗口 | 生成器、pipeline、CLI、benchmark和浏览器脚本默认窗口统一为 **2026-10-12 起12天（至10-23）**；重建干净百万仓库、样例与受控复测；独立复核passed；24项测试2.560s OK；Chromium真实复测passed（默认12天/近7日/自定义10-14～10-20共7行导出）；截图与全部报告数字刷新为10月；提交 `cd9d91f` | 最终run `20261226T055442Z-d6502b8c`、`demo_console.txt`、`verify_console.txt`、`ui_smoke_report.json`、`benchmark_results.json`、`test-report.md` |
 
 ## 2. 本地任务板（最终状态）
 

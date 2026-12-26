@@ -1,6 +1,61 @@
 # Git 版本历史快照（提交前文档同步）
 
 由 `git log --format=fuller --stat` 生成；紧随本次同步的文档修正提交及附注标签 v1.0.0 为最终提交。
+commit cd9d91fce8c4b3457e81c73d83d9fc1ab11efe9f
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T13:59:12+08:00
+Subject: feat(data): switch default observation window to October training period
+
+
+ README.md                                          |    18 +-
+ data/sample/sample_events.csv                      | 21300 +++++++++----------
+ data/sample/sample_events.manifest.json            |    10 +-
+ docs/00-requirements.md                            |     8 +-
+ docs/01-overall-design.md                          |     6 +-
+ docs/02-detailed-design.md                         |    16 +-
+ docs/evidence/benchmark_console.txt                |    36 +-
+ docs/evidence/benchmark_results.json               |   114 +-
+ docs/evidence/benchmark_table.md                   |    10 +-
+ docs/evidence/controlled_retest_console.txt        |    10 +-
+ docs/evidence/controlled_retest_verify.txt         |     2 +-
+ docs/evidence/demo_console.txt                     |    10 +-
+ docs/evidence/screenshots/dashboard_full_1m.png    |   Bin 570763 -> 563998 bytes
+ docs/evidence/screenshots/dashboard_last7_1m.png   |   Bin 448053 -> 447041 bytes
+ .../evidence/screenshots/dashboard_overview_1m.png |   Bin 453430 -> 446900 bytes
+ docs/evidence/screenshots/dashboard_quality_1m.png |   Bin 312980 -> 312368 bytes
+ .../exported_dau_2026-09-10_to_2026-09-20.csv      |    12 -
+ .../exported_dau_2026-10-14_to_2026-10-20.csv      |     8 +
+ docs/evidence/test-output.txt                      |     2 +-
+ docs/evidence/test-report.md                       |    48 +-
+ docs/evidence/ui_smoke_report.json                 |    22 +-
+ docs/evidence/verify_console.txt                   |     4 +-
+ docs/process/ai-collaboration.md                   |    12 +-
+ docs/process/ai-review-round2.md                   |     2 +
+ docs/process/controlled-retest.md                  |    48 +-
+ docs/process/progress.md                           |     9 +-
+ examples/sample_run/data_quality.json              |     8 +-
+ examples/sample_run/dau_daily.csv                  |    42 +-
+ examples/sample_run/rejected_events.csv            |   500 +-
+ examples/sample_run/run_summary.json               |    30 +-
+ examples/sample_run/sample.duckdb                  |   Bin 3158016 -> 3158016 bytes
+ examples/sample_run/verification_report.json       |    10 +-
+ scripts/benchmark.py                               |     7 +-
+ scripts/ui_smoke.py                                |    12 +-
+ src/uba/cli.py                                     |    12 +-
+ src/uba/generator.py                               |     4 +-
+ src/uba/pipeline.py                                |     4 +-
+ tests/test_pipeline.py                             |     4 +-
+ tests/test_web.py                                  |     4 +-
+ 39 files changed, 11178 insertions(+), 11166 deletions(-)
+commit dcaf23ef6f67a2ff9a520baeb41883fc1468660a
+Author: uba-student <uba-student@localhost>
+AuthorDate: 2026-12-26T13:40:16+08:00
+Subject: docs: synchronize final release history and progress
+
+
+ docs/evidence/git-history.txt | 69 +++++++++++++++++++++++++++++++++++++++++--
+ docs/process/progress.md      |  2 +-
+ 2 files changed, 68 insertions(+), 3 deletions(-)
 commit cd0d700337012bdbcc65f40cfd26e96c1f18dfa8
 Author: uba-student <uba-student@localhost>
 AuthorDate: 2026-12-26T13:40:10+08:00
