@@ -79,7 +79,7 @@
   function dayCount(start, end) { return Math.round((parseISO(end) - parseISO(start)) / DAY_MS) + 1; }
   function dateCN(iso) { const d = parseISO(iso); return `${d.getUTCMonth() + 1}月${String(d.getUTCDate()).padStart(2, "0")}日`; }
   function dateCNLong(iso) { const d = parseISO(iso); return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`; }
-  function dateDot(iso) { return iso.replaceAll("-", "."); }
+  function dateDot(iso) { return String(iso).replaceAll("-", "."); }
   function dateTick(iso) { return iso.slice(5, 10).replace("-", "."); }
   function weekday(iso) { return "周" + WEEKDAYS[parseISO(iso).getUTCDay()]; }
 
@@ -230,8 +230,10 @@
     if (!state.payload) return;
     let start = $("startDate").value || state.minDate;
     let end = $("endDate").value || state.maxDate;
-    start = clamp(start, state.minDate, state.maxDate);
-    end = clamp(end, state.minDate, state.maxDate);
+    if (start < state.minDate) start = state.minDate;
+    if (start > state.maxDate) start = state.maxDate;
+    if (end < state.minDate) end = state.minDate;
+    if (end > state.maxDate) end = state.maxDate;
     if (start > end) {
       if (which === "start") end = start;
       else start = end;
