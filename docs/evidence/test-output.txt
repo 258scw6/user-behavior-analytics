@@ -24,7 +24,7 @@ test_static_assets_and_health_are_served_locally (tests.test_web.DashboardServer
 test_unknown_path_is_404_and_missing_database_is_503 (tests.test_web.DashboardServerTests.test_unknown_path_is_404_and_missing_database_is_503) ... ok
 System.Management.Automation.RemoteException
 ----------------------------------------------------------------------
-Ran 24 tests in 2.718s
+Ran 24 tests in 2.560s
 System.Management.Automation.RemoteException
 OK
 执行: python -m unittest discover -s tests -t . -v

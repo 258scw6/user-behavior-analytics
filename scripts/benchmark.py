@@ -69,7 +69,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run local synthetic scaling benchmark")
     parser.add_argument("--sizes", nargs="+", type=int, default=[100_000, 500_000, 1_000_000])
     parser.add_argument("--repeat", type=int, default=3)
-    parser.add_argument("--days", type=int, default=30)
+    parser.add_argument("--start-date", default="2026-10-12")
+    parser.add_argument("--days", type=int, default=12)
     parser.add_argument("--users", type=int, default=8000)
     parser.add_argument("--seed", type=int, default=20261012)
     parser.add_argument("--work-dir", default=str(ROOT / "data" / "benchmarks"))
@@ -94,7 +95,7 @@ def main() -> int:
         "measured_at_local": datetime.now().astimezone().isoformat(timespec="seconds"),
         "measurement": "wall_clock_seconds_from_python_perf_counter",
         "repeat": args.repeat,
-        "dataset": {"days": args.days, "users_in_pool": args.users, "seed": args.seed, "start_date": "2026-09-01", "rates": "GenerationSpec defaults"},
+        "dataset": {"days": args.days, "users_in_pool": args.users, "seed": args.seed, "start_date": args.start_date, "rates": "GenerationSpec defaults"},
         "environment": {
             "python": platform.python_version(),
             "duckdb": duckdb.__version__,
@@ -106,7 +107,7 @@ def main() -> int:
     }
 
     for size in args.sizes:
-        spec = GenerationSpec(start_date=__import__("datetime").date(2026, 9, 1), days=args.days, events=size, users=args.users, seed=args.seed)
+        spec = GenerationSpec(start_date=__import__("datetime").date.fromisoformat(args.start_date), days=args.days, events=size, users=args.users, seed=args.seed)
         raw = raw_dir / f"raw_{size}.csv"
         manifest_path = raw_dir / f"raw_{size}.manifest.json"
         print(f"[generate] {size:,} base events ...", flush=True)

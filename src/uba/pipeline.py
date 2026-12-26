@@ -20,8 +20,8 @@ from . import PROJECT_NAME, __version__
 from .generator import EVENT_TYPES, RAW_COLUMNS
 
 TIMEZONE_NAME = "Asia/Shanghai"
-DEFAULT_START_DATE = date(2026, 9, 1)
-DEFAULT_DAYS = 30
+DEFAULT_START_DATE = date(2026, 10, 12)
+DEFAULT_DAYS = 12
 
 REJECTION_REASONS = (
     ("missing_required", "必填字段缺失"),

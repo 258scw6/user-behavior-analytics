@@ -178,8 +178,8 @@ class PipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(summary["tables"]["rejected_events"], quality["rejected_rows"])
             daily = read_daily(tmp / "out")
             self.assertEqual(len(daily), 10)
-            self.assertEqual(daily[0]["date"], "2026-09-01")
-            self.assertEqual(daily[-1]["date"], "2026-09-10")
+            self.assertEqual(daily[0]["date"], "2026-10-12")
+            self.assertEqual(daily[-1]["date"], "2026-10-21")
             self.assertEqual(sum(int(row["event_count"]) for row in daily), quality["valid_events"])
             for row in daily:
                 self.assertGreater(int(row["dau"]), 0)

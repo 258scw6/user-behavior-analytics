@@ -13,7 +13,7 @@
 | 项目 | 定义 |
 |---|---|
 | 目标用户 | 需要复核日活指标的数据分析人员/运营分析人员；课程验收时由教师按运行说明复跑 |
-| 业务问题 | 某产品在一个自然月内每天有多少有效活跃用户，趋势和峰值出现在哪里，数据质量是否足以支撑该结论 |
+| 业务问题 | 某产品在 2026-10-12 至 2026-10-23 的观察窗口内每天有多少有效活跃用户，趋势和峰值出现在哪里，数据质量是否足以支撑该结论 |
 | 输入 | UTF-8 CSV，字段为 `event_id,user_id,event_type,event_time,channel` |
 | 事件时间 | 带明确时区标识的 ISO-8601 时间；存储为 UTC，按 Asia/Shanghai 自然日归属 |
 | 输出 | DuckDB 可复核明细；`dau_daily.csv`；`data_quality.json`；`run_summary.json`；本地 Web 驾驶舱 |
@@ -41,7 +41,7 @@
 | `event_id` | `E000000000001` | 必填；去除首尾空白后作为幂等键，其余字符原样保留 |
 | `user_id` | `U000042` | 必填；清洗后须匹配 `^U[0-9]{6}$`；`SYS0001`、`robot_01` 等系统/测试样式账号按 `invalid_user_id` 拒绝 |
 | `event_type` | `view` | 必填；允许 `view/search/click/favorite/share/submit` |
-| `event_time` | `2026-09-01T01:02:03Z` | 必填；ISO-8601 且带 `Z` 或 `±HH:MM` 时区，必须为有效时刻 |
+| `event_time` | `2026-10-12T01:02:03Z` | 必填；ISO-8601 且带 `Z` 或 `±HH:MM` 时区，必须为有效时刻 |
 | `channel` | `app` | 可空；允许 `app/web/mini_program`，其他归一为 `unknown` |
 
 ## 5. 清洗与统计口径
@@ -50,7 +50,7 @@
 2. **事件去重先于有效性校验**：同一个非空 `event_id` 按输入文件顺序保留第一条，其余记入 `duplicate_rows_removed`；冲突 ID 另行告警。
 3. **拒绝原因优先级**：`missing_required`（`event_id/user_id/event_type/event_time` 任一必填字段为空，规范化后为空串同缺失）→ `invalid_user_id` → `invalid_event_type` → `invalid_timestamp` → `out_of_window`。每条去重后的非重复记录至多归入一个原因。
 4. **自然日**：输入时间必须是带明确时区标识的 ISO-8601 时刻，先转为 UTC，再使用 Asia/Shanghai（固定 UTC+8）取本地自然日；无时区字符串按 `invalid_timestamp` 拒绝。
-5. **观察窗口**：默认 2026-09-01 起 30 个自然日；采用上海本地日期的左闭右开区间 `[2026-09-01, 2026-10-01)`，窗口外记录被拒绝为 `out_of_window`；无事件的窗口内日期仍输出 `dau=0`。
+5. **观察窗口**：默认 2026-10-12 起 12 个自然日（至 2026-10-23，与实训周期一致）；采用上海本地日期的左闭右开区间 `[2026-10-12, 2026-10-24)`，窗口外记录被拒绝为 `out_of_window`；无事件的窗口内日期仍输出 `dau=0`。
 6. **DAU**：每日对有效事实表的 `user_id` 去重计数；不是事件数，也不能对事件类型/渠道维度求和；同一用户跨日分别计数。
 7. **幂等范围**：相同输入与参数重跑时，事实表、聚合表与 `dau_daily.csv` 的业务内容一致；`run_id`、运行时间、历史记录属于审计信息，每次运行自然不同。
 
@@ -75,7 +75,7 @@
 | AC-04 | 输入一个完全相同的重复事件 | 原始行数减 1，重复删除数加 1，有效事件数不增加 |
 | AC-05 | 同一 `event_id` 两行内容不同 | 保留文件中首行；`conflicting_event_ids` 报告 1 |
 | AC-06 | 插入各一种非法数据 | 被拒绝且原因正确；不进入 `fact_events`，不影响 DAU |
-| AC-07 | 输入 `2026-09-01T16:30:00Z` 的合法事件 | 归入 2026-09-02（次日 00:30，UTC+8） |
+| AC-07 | 输入 `2026-10-12T16:30:00Z` 的合法事件 | 归入 2026-10-13（次日 00:30，UTC+8；时间边界逻辑由任意测试日期的自动化用例验证） |
 | AC-08 | 完整运行演示数据 | `dau_daily.csv`、`data_quality.json`、`run_summary.json` 存在且计数恒等：`raw_rows = duplicate_rows_removed + rejected_rows + valid_events` |
 | AC-09 | 启动 `serve` 后请求页面与 API | `/`、`/api/health`、`/api/dashboard` 返回 200；页面包含 DAU 驾驶舱并由真实数据库结果驱动 |
 | AC-10 | 执行全部自动化测试 | 测试全部通过；测试报告记录命令、环境、通过数和耗时 |

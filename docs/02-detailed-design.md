@@ -23,7 +23,7 @@ app.py
 
 ### 2.1 参数与默认值
 
-`GenerationSpec` 是不可变 dataclass，`validate()` 检查天数/事件数/用户池为正、比例在 `[0,1]` 且总和不超过 1。默认：起始 `2026-09-01`、30 天、8000 个用户、200,000 条基础事件（`generate` 默认）；`demo` 把基础事件默认覆盖为 1,000,000。`seed` 默认 20261012。
+`GenerationSpec` 是不可变 dataclass，`validate()` 检查天数/事件数/用户池为正、比例在 `[0,1]` 且总和不超过 1。默认：起始 `2026-10-12`、12 天（与任务书实训周期一致）、8000 个用户、200,000 条基础事件（`generate` 默认）；`demo` 把基础事件默认覆盖为 1,000,000。`seed` 默认 20261012。
 
 ### 2.2 数据分布
 
@@ -58,7 +58,7 @@ app.py
 2. 每个样本取 `target = rng.random() * cdf[-1]`，用 C 实现的 `bisect_right(cdf, target)` 在 O(log n) 查找；
 3. 事件类型、日期、小时、渠道也预计算 CDF。
 
-同机最终复测 100 万基础事件生成 4.947 秒；固定种子结果仍有字节级哈希校验。该改动只改变采样实现，不改变数据字典、输出格式与业务规则；因随机数消费序列变化，生成结果与旧版不同，不跨生成器版本比较具体数据值。完整前后测见[受控复测](process/controlled-retest.md)。
+同机最终复测（2026-10-12 起 12 天、100 万基础事件）生成 4.728 秒；固定种子结果仍有字节级哈希校验。该改动只改变采样实现，不改变数据字典、输出格式与业务规则；因随机数消费序列变化，生成结果与旧版不同，不跨生成器版本比较具体数据值。完整前后测见[受控复测](process/controlled-retest.md)。
 
 ## 3. 输入校验
 
@@ -137,7 +137,7 @@ END AS _id_rank
 
 ```sql
 WITH dates AS (
-  SELECT CAST(DATE '2026-09-01' + CAST(i AS INTEGER) AS DATE) AS date
+  SELECT CAST(DATE '2026-10-12' + CAST(i AS INTEGER) AS DATE) AS date
   FROM range(30) AS t(i)
 ),
 agg AS (
@@ -186,7 +186,7 @@ FROM dates LEFT JOIN agg USING (date) ORDER BY dates.date;
 
 | 文件 | 格式 |
 |---|---|
-| `dau_daily.csv` | UTF-8，表头 `date,dau,event_count,events_per_active_user`；30 个自然日均有一行 |
+| `dau_daily.csv` | UTF-8，表头 `date,dau,event_count,events_per_active_user`；12 个自然日均有一行 |
 | `rejected_events.csv` | UTF-8，`source_row_no,event_id,user_id,event_type,event_time,channel,reject_reason`；默认全部拒绝行，可用 `--no-rejected-export` 关闭文件导出但数据库保留 |
 | `data_quality.json` | 版本、project、run_id、分析窗口/时区、原始/重复/拒绝/有效/用户/日数、有效率/重复率、五类原因计数 |
 | `run_summary.json` | status、run_id、UTC 起止、耗时、输入路径与 SHA/字节、参数、Python/DuckDB/platform 环境、quality、输出路径、各表行数 |
@@ -212,9 +212,9 @@ FROM dates LEFT JOIN agg USING (date) ORDER BY dates.date;
 
 ```json
 {
-  "meta": {"project":"…","version":"1.0.0","run_id":"…","finished_at_utc":"…","duration_ms":2512.0,"analysis_start":"2026-09-01","analysis_end":"2026-09-30","timezone":"Asia/Shanghai","raw_rows":1074000,"valid_events":1000000,"valid_users":8000,"active_days":30,"source_sha256":"…","python":"3.14.6","duckdb":"2.0.1"},
+  "meta": {"project":"…","version":"1.0.0","run_id":"…","finished_at_utc":"…","duration_ms":2347.3,"analysis_start":"2026-10-12","analysis_end":"2026-10-23","timezone":"Asia/Shanghai","raw_rows":1074000,"valid_events":1000000,"valid_users":8000,"active_days":12,"source_sha256":"…","python":"3.14.6","duckdb":"2.0.1"},
   "quality": {"raw_rows":"…","reject_reason_counts":{}},
-  "daily": [{"date":"2026-09-01","dau":7097,"event_count":31114,"events_per_active_user":4.38}],
+  "daily": [{"date":"2026-10-12","dau":7848,"event_count":76450,"events_per_active_user":9.74}],
   "daily_event_types": [{"date":"…","event_type":"view","event_count":0,"active_users":0}],
   "daily_channels": [{"date":"…","channel":"app","event_count":0,"active_users":0}],
   "daily_hourly": [{"date":"…","hour":0,"event_count":0}]
@@ -245,7 +245,7 @@ FROM dates LEFT JOIN agg USING (date) ORDER BY dates.date;
 
 1. `loadData()` 请求 `/api/dashboard`，校验 `daily` 非空，保存 `payload/minDate/maxDate`，默认区间为全部日期。
 2. 预设按钮 `data-window=7/14/0`：7/14 取 `maxDate-(n-1)` 至 `maxDate`；0 为全部；数据天数不足时按钮禁用。自定义日期 input 有 min/max，以**字典序 ISO 字符串比较**校验并约束（不能把数值 `Math.max/min` 用在日期字符串，这曾是实际缺陷）。
-3. `buildView()` 对 `daily` 按日期过滤；事件类型/渠道/小时只累加所选区间的 `event_count`。**随区间变化**的 KPI：日均 DAU = 日 DAU 算术平均四舍五入；峰值 = 最大 DAU 最早出现日；有效事件总量 = 区间 event_count 和；事件/活跃用户日 = 区间事件和 ÷ 区间 DAU 和。KPI 均值趋势为后一半日数均值相对前一半的变化，奇数天舍去中间日，天数不足 4 显示“区间较短”。**全量口径**：数据质量只有按整次运行统计的原始/重复/拒绝维度，因此健康卡片标题明确为“全量数据有效率”，脚注写“全量口径 · 不随日期筛选”；质量区标题说明“以下为最近一次完整运行的全量口径，不随上方日期筛选变化”，徽标显示“全量 30 天 · 有效率 93.11%”。切换近7日时该卡片保持全量 93.11%，不会伪装成近7日有效率。
+3. `buildView()` 对 `daily` 按日期过滤；事件类型/渠道/小时只累加所选区间的 `event_count`。**随区间变化**的 KPI：日均 DAU = 日 DAU 算术平均四舍五入；峰值 = 最大 DAU 最早出现日；有效事件总量 = 区间 event_count 和；事件/活跃用户日 = 区间事件和 ÷ 区间 DAU 和。KPI 均值趋势为后一半日数均值相对前一半的变化，奇数天舍去中间日，天数不足 4 显示“区间较短”。**全量口径**：数据质量只有按整次运行统计的原始/重复/拒绝维度，因此健康卡片标题明确为“全量数据有效率”，脚注写“全量口径 · 不随日期筛选”；质量区标题说明“以下为最近一次完整运行的全量口径，不随上方日期筛选变化”，徽标显示“全量 12 天 · 有效率 93.11%”。切换近7日时该卡片保持全量 93.11%，不会伪装成近7日有效率。
 4. 日期标题、区间摘要、时区标签等用 `textContent` 设置，不使用不可信数据拼 HTML。图表 tooltip 只用数值与固定中文标签。页面底部不展示内部运行版本、组件版本、run_id、耗时或输入哈希；这些审计信息仍在 `/api/dashboard` 的 `meta`、运行摘要和日志中，便于追溯但不占用驾驶舱视觉。
 
 ### 8.3 图表
@@ -259,7 +259,7 @@ FROM dates LEFT JOIN agg USING (date) ORDER BY dates.date;
 
 ### 8.4 导出与页面证据
 
-`exportCurrentRange()` 只导出当前过滤后 `state.view.daily`，表头 `date,dau,event_count,events_per_active_user`，前置 UTF-8 BOM、CRLF，文件名 `dau_<start>_<end>.csv`，通过 Blob + 临时 `<a download>` 触发；1.2 秒后释放 URL，按钮短暂显示“已导出 N 天”。真浏览器测试验证 2026-09-10～09-20 下载 11 行并与 API payload 完全一致。
+`exportCurrentRange()` 只导出当前过滤后 `state.view.daily`，表头 `date,dau,event_count,events_per_active_user`，前置 UTF-8 BOM、CRLF，文件名 `dau_<start>_<end>.csv`，通过 Blob + 临时 `<a download>` 触发；1.2 秒后释放 URL，按钮短暂显示“已导出 N 天”。真浏览器测试验证 2026-10-14～10-20 下载 7 行并与 API payload 完全一致。
 
 ## 9. 失败处理与日志
 

@@ -49,8 +49,8 @@ class GeneratorError(ValueError):
 class GenerationSpec:
     """Parameters controlling a synthetic raw-event CSV."""
 
-    start_date: date = date(2026, 9, 1)
-    days: int = 30
+    start_date: date = date(2026, 10, 12)
+    days: int = 12
     events: int = 200_000
     users: int = 8_000
     seed: int = 20261012

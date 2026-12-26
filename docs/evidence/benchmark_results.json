@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "measured_at_local": "2026-12-26T09:07:02+08:00",
+  "measured_at_local": "2026-12-26T13:56:11+08:00",
   "measurement": "wall_clock_seconds_from_python_perf_counter",
   "repeat": 3,
   "dataset": {
-    "days": 30,
+    "days": 12,
     "users_in_pool": 8000,
     "seed": 20261012,
-    "start_date": "2026-09-01",
+    "start_date": "2026-10-12",
     "rates": "GenerationSpec defaults"
   },
   "environment": {
@@ -22,29 +22,29 @@
       "base_events": 100000,
       "raw_rows": 107400,
       "raw_mb": 5.57,
-      "database_mb": 10.76,
-      "generate_seconds": 0.478,
+      "database_mb": 5.51,
+      "generate_seconds": 0.49,
       "etl_seconds": [
-        0.658,
-        0.643,
-        0.63
+        0.64,
+        0.652,
+        0.635
       ],
-      "etl_median_seconds": 0.643,
-      "raw_rows_per_second_median": 167030,
-      "valid_events_per_second_median": 155521,
+      "etl_median_seconds": 0.64,
+      "raw_rows_per_second_median": 167812,
+      "valid_events_per_second_median": 156250,
       "raw_rows_per_second_each": [
-        163222,
-        167030,
-        170476
+        167812,
+        164724,
+        169134
       ],
-      "pipeline_reported_last_ms": 477.82,
-      "python_verify_seconds": 0.411,
+      "pipeline_reported_last_ms": 480.16,
+      "python_verify_seconds": 0.413,
       "verification_status": "passed",
       "verification_mismatches": 0,
       "quality": {
-        "run_id": "20261226T010704Z-f1b6462d",
-        "analysis_start": "2026-09-01",
-        "analysis_end": "2026-09-30",
+        "run_id": "20261226T055613Z-5de7a695",
+        "analysis_start": "2026-10-12",
+        "analysis_end": "2026-10-23",
         "timezone": "Asia/Shanghai",
         "raw_rows": 107400,
         "duplicate_rows_removed": 4000,
@@ -53,7 +53,7 @@
         "rejected_rows": 3400,
         "valid_events": 100000,
         "valid_users": 7898,
-        "active_days": 30,
+        "active_days": 12,
         "valid_rate_percent": 93.11,
         "duplicate_rate_percent": 3.72,
         "reject_reason_counts": {
@@ -64,35 +64,35 @@
           "out_of_window": 400
         }
       },
-      "raw_sha256": "205b03b1b0f5f62f2df215b4b318cb0041bdc37a2444c1fb547c652ba1a6ebf4"
+      "raw_sha256": "68f23098d3176e16948f00604c3ce646f50f94df471ff191689b8e9ac6f0ffe8"
     },
     {
       "base_events": 500000,
       "raw_rows": 537000,
       "raw_mb": 27.85,
-      "database_mb": 73.01,
-      "generate_seconds": 2.418,
+      "database_mb": 71.26,
+      "generate_seconds": 2.391,
       "etl_seconds": [
-        1.44,
-        1.382,
-        1.395
+        1.364,
+        1.391,
+        1.41
       ],
-      "etl_median_seconds": 1.395,
-      "raw_rows_per_second_median": 384946,
-      "valid_events_per_second_median": 358423,
+      "etl_median_seconds": 1.391,
+      "raw_rows_per_second_median": 386053,
+      "valid_events_per_second_median": 359454,
       "raw_rows_per_second_each": [
-        372917,
-        388567,
-        384946
+        393695,
+        386053,
+        380851
       ],
-      "pipeline_reported_last_ms": 1281.48,
-      "python_verify_seconds": 2.048,
+      "pipeline_reported_last_ms": 1302.28,
+      "python_verify_seconds": 1.927,
       "verification_status": "passed",
       "verification_mismatches": 0,
       "quality": {
-        "run_id": "20261226T010710Z-a00623fe",
-        "analysis_start": "2026-09-01",
-        "analysis_end": "2026-09-30",
+        "run_id": "20261226T055619Z-106d16e8",
+        "analysis_start": "2026-10-12",
+        "analysis_end": "2026-10-23",
         "timezone": "Asia/Shanghai",
         "raw_rows": 537000,
         "duplicate_rows_removed": 20000,
@@ -101,7 +101,7 @@
         "rejected_rows": 17000,
         "valid_events": 500000,
         "valid_users": 7999,
-        "active_days": 30,
+        "active_days": 12,
         "valid_rate_percent": 93.11,
         "duplicate_rate_percent": 3.72,
         "reject_reason_counts": {
@@ -112,35 +112,35 @@
           "out_of_window": 2000
         }
       },
-      "raw_sha256": "f903dbd9d4e1d3eed8ca1de1cc13d68292c7334bee9c36f807aa7f49062fe750"
+      "raw_sha256": "cd4e7ee395e8ebae056c1abed25c0a0b9a49cad89a077c020d70399bff8f9dfc"
     },
     {
       "base_events": 1000000,
       "raw_rows": 1074000,
       "raw_mb": 55.7,
-      "database_mb": 139.51,
-      "generate_seconds": 4.947,
+      "database_mb": 151.51,
+      "generate_seconds": 4.728,
       "etl_seconds": [
-        2.307,
-        2.375,
-        2.628
+        2.407,
+        2.289,
+        2.308
       ],
-      "etl_median_seconds": 2.375,
-      "raw_rows_per_second_median": 452211,
-      "valid_events_per_second_median": 421053,
+      "etl_median_seconds": 2.308,
+      "raw_rows_per_second_median": 465338,
+      "valid_events_per_second_median": 433276,
       "raw_rows_per_second_each": [
-        465540,
-        452211,
-        408676
+        446199,
+        469201,
+        465338
       ],
-      "pipeline_reported_last_ms": 2445.7,
-      "python_verify_seconds": 3.868,
+      "pipeline_reported_last_ms": 2097.59,
+      "python_verify_seconds": 4.068,
       "verification_status": "passed",
       "verification_mismatches": 0,
       "quality": {
-        "run_id": "20261226T010723Z-f4caf541",
-        "analysis_start": "2026-09-01",
-        "analysis_end": "2026-09-30",
+        "run_id": "20261226T055632Z-79c0d7eb",
+        "analysis_start": "2026-10-12",
+        "analysis_end": "2026-10-23",
         "timezone": "Asia/Shanghai",
         "raw_rows": 1074000,
         "duplicate_rows_removed": 40000,
@@ -149,7 +149,7 @@
         "rejected_rows": 34000,
         "valid_events": 1000000,
         "valid_users": 8000,
-        "active_days": 30,
+        "active_days": 12,
         "valid_rate_percent": 93.11,
         "duplicate_rate_percent": 3.72,
         "reject_reason_counts": {
@@ -160,7 +160,7 @@
           "out_of_window": 4000
         }
       },
-      "raw_sha256": "fa87918130f0240bf4dd88eaf6326b5ca0051707d76edb72815b870b78d62954"
+      "raw_sha256": "e72cc85b741d078267310fbb50f828623c13a5c20c377057326ed3c77904d500"
     }
   ]
 }

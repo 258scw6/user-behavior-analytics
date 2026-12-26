@@ -3,18 +3,18 @@
   "status": "success",
   "project": "基于大数据的用户行为分析系统",
   "tool_version": "1.0.0",
-  "run_id": "20261226T011221Z-045d793d",
-  "started_at_utc": "2026-12-26T01:12:21Z",
-  "finished_at_utc": "2026-12-26T01:12:21Z",
-  "duration_ms": 215.05,
+  "run_id": "20261226T055705Z-394b7929",
+  "started_at_utc": "2026-12-26T05:57:05Z",
+  "finished_at_utc": "2026-12-26T05:57:05Z",
+  "duration_ms": 218.52,
   "input": {
     "source_file": "data\\sample\\sample_events.csv",
-    "sha256": "e0a323b85f646af7263e5c2d37907392956a14e85c9bdc7953e82d913953825b",
+    "sha256": "c32cd929757d864c6a61547fee4b261e7cf251522aa90214bc1b13259f2f6229",
     "size_bytes": 584198
   },
   "parameters": {
-    "start_date": "2026-09-01",
-    "days": 30,
+    "start_date": "2026-10-12",
+    "days": 12,
     "timezone": "Asia/Shanghai"
   },
   "environment": {
@@ -23,9 +23,9 @@
     "platform": "Windows-11-10.0.26300-SP0"
   },
   "quality": {
-    "run_id": "20261226T011221Z-045d793d",
-    "analysis_start": "2026-09-01",
-    "analysis_end": "2026-09-30",
+    "run_id": "20261226T055705Z-394b7929",
+    "analysis_start": "2026-10-12",
+    "analysis_end": "2026-10-23",
     "timezone": "Asia/Shanghai",
     "raw_rows": 10740,
     "duplicate_rows_removed": 400,
@@ -34,7 +34,7 @@
     "rejected_rows": 340,
     "valid_events": 10000,
     "valid_users": 1447,
-    "active_days": 30,
+    "active_days": 12,
     "valid_rate_percent": 93.11,
     "duplicate_rate_percent": 3.72,
     "reject_reason_counts": {
@@ -56,9 +56,9 @@
     "raw_events": 10740,
     "fact_events": 10000,
     "rejected_events": 340,
-    "daily_active_users": 30,
-    "daily_event_types": 180,
-    "daily_channels": 90,
-    "daily_hourly": 699
+    "daily_active_users": 12,
+    "daily_event_types": 72,
+    "daily_channels": 36,
+    "daily_hourly": 288
   }
 }

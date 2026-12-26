@@ -76,8 +76,8 @@ class DashboardServerTests(unittest.TestCase):
         self.assertEqual(len(payload["daily"]), 5)
         self.assertEqual(payload["meta"]["run_id"], self.summary["run_id"])
         self.assertEqual(payload["meta"]["version"], "1.0.0")
-        self.assertEqual(payload["meta"]["analysis_start"], "2026-09-01")
-        self.assertEqual(payload["meta"]["analysis_end"], "2026-09-05")
+        self.assertEqual(payload["meta"]["analysis_start"], "2026-10-12")
+        self.assertEqual(payload["meta"]["analysis_end"], "2026-10-16")
         self.assertEqual(payload["meta"]["timezone"], "Asia/Shanghai")
         valid_events = payload["quality"]["valid_events"]
         self.assertEqual(sum(row["event_count"] for row in payload["daily"]), valid_events)

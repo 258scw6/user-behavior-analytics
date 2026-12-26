@@ -36,6 +36,8 @@ def main() -> int:
     parser.add_argument("--screenshots-dir", default=str(ROOT / "docs" / "evidence" / "screenshots"))
     parser.add_argument("--report", default=str(ROOT / "docs" / "evidence" / "ui_smoke_report.json"))
     parser.add_argument("--executable", default=os.environ.get("UBA_CHROMIUM_EXECUTABLE"))
+    parser.add_argument("--custom-start", default="2026-10-14", help="自定义筛选起始日，须在演示数据窗口内")
+    parser.add_argument("--custom-end", default="2026-10-20", help="自定义筛选结束日，须在演示数据窗口内")
     args = parser.parse_args()
     try:
         from playwright.sync_api import sync_playwright
@@ -154,24 +156,24 @@ def main() -> int:
         report["screenshots"].append(str(last7_shot.relative_to(ROOT)))
 
         # Custom inclusive interval and browser-generated CSV download.
-        page.locator("#startDate").fill("2026-09-10")
+        page.locator("#startDate").fill(args.custom_start)
         page.locator("#startDate").dispatch_event("change")
-        page.locator("#endDate").fill("2026-09-20")
+        page.locator("#endDate").fill(args.custom_end)
         page.locator("#endDate").dispatch_event("change")
         page.wait_for_timeout(250)
         report["checks"]["custom_range"] = page.locator("#rangeSummary").inner_text()
-        expected_custom = [row for row in daily if "2026-09-10" <= row["date"] <= "2026-09-20"]
+        expected_custom = [row for row in daily if args.custom_start <= row["date"] <= args.custom_end]
         with page.expect_download(timeout=10000) as download_info:
             page.locator("#exportBtn").click()
         download = download_info.value
-        saved = artifacts / "exported_dau_2026-09-10_to_2026-09-20.csv"
+        saved = artifacts / f"exported_dau_{args.custom_start}_to_{args.custom_end}.csv"
         download.save_as(str(saved))
         with saved.open("r", encoding="utf-8-sig", newline="") as handle:
             exported_rows = list(csv.DictReader(handle))
         report["checks"]["download_name"] = download.suggested_filename
         report["checks"]["download_rows"] = len(exported_rows)
         report["checks"]["download_matches_dashboard_payload"] = (
-            len(exported_rows) == len(expected_custom) == 11
+            len(exported_rows) == len(expected_custom)
             and all(
                 row["date"] == expected["date"]
                 and int(row["dau"]) == expected["dau"]
