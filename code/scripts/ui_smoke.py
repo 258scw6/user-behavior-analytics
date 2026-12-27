@@ -2,12 +2,12 @@
 """Optional real-browser smoke test using Playwright.
 
 Prerequisites:
-    pip install -r requirements-dev.txt
+    pip install -r dependencies/requirements-dev.txt
     python -m playwright install chromium        # or set UBA_CHROMIUM_EXECUTABLE
-    python app.py serve                          # keep the dashboard running
+    python code/app.py serve                     # keep the dashboard running
 
 Example:
-    python scripts/ui_smoke.py --base-url http://127.0.0.1:8000
+    python code/scripts/ui_smoke.py --base-url http://127.0.0.1:8000
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _round_half_up(value: float) -> int:
@@ -42,7 +42,7 @@ def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:
-        print("[ERROR] 请先执行 pip install -r requirements-dev.txt", file=sys.stderr)
+        print("[ERROR] 请先执行 pip install -r dependencies/requirements-dev.txt", file=sys.stderr)
         raise SystemExit(2) from exc
 
     base = args.base_url.rstrip("/")

@@ -20,7 +20,8 @@ from .server import create_server
 from .service import WarehouseNotReady, get_health
 from .verifier import VerificationError, verify_run
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CODE_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = CODE_ROOT.parent
 DEFAULT_DATABASE = PROJECT_ROOT / "data" / "warehouse" / "uba.duckdb"
 DEFAULT_SAMPLE = PROJECT_ROOT / "data" / "sample" / "sample_events.csv"
 
@@ -83,7 +84,7 @@ def _print_summary(summary: dict[str, Any]) -> None:
     print(f"质量报告      : {summary['outputs']['quality_json']}")
     print(f"运行摘要      : {summary['outputs']['summary_json']}")
     print("-" * 66)
-    print("下一步：python app.py serve    然后打开 http://127.0.0.1:8000")
+    print("下一步：python code/app.py serve    然后打开 http://127.0.0.1:8000")
 
 
 def _cmd_generate(args: argparse.Namespace) -> int:
@@ -183,13 +184,13 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 
 def _cmd_test(_args: argparse.Namespace) -> int:
     env = os.environ.copy()
-    src = str(PROJECT_ROOT / "src")
+    src = str(CODE_ROOT / "src")
     env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "")
     env["UBA_TEST_MODE"] = "1"
     print("执行: python -m unittest discover -s tests -t . -v")
     completed = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"],
-        cwd=PROJECT_ROOT,
+        cwd=CODE_ROOT,
         env=env,
         check=False,
     )
@@ -198,14 +199,14 @@ def _cmd_test(_args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="app.py",
+        prog="code/app.py",
         description=f"{PROJECT_NAME} v{__version__} — 合成日志 → DuckDB 数仓 → 本地驾驶舱",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "常用流程:\n"
-            "  python app.py demo      # 生成合成数据并完整跑通\n"
-            "  python app.py serve     # 打开本地可视化驾驶舱\n"
-            "  python app.py test      # 运行全部自动化测试"
+            "  python code/app.py demo      # 生成合成数据并完整跑通\n"
+            "  python code/app.py serve     # 打开本地可视化驾驶舱\n"
+            "  python code/app.py test      # 运行全部自动化测试"
         ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

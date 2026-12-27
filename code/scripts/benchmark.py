@@ -2,7 +2,7 @@
 """Reproducible local scaling benchmark for the batch pipeline.
 
 Usage (from project root):
-    .venv\\Scripts\\python.exe scripts\\benchmark.py
+    .venv\\Scripts\\python.exe code\\scripts\\benchmark.py
 
 It generates synthetic raw CSV files at several scales, runs the complete ETL
 several times, and times the independent pure-Python verifier for comparison.
@@ -21,8 +21,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+CODE_ROOT = Path(__file__).resolve().parents[1]
+ROOT = CODE_ROOT.parent
+sys.path.insert(0, str(CODE_ROOT / "src"))
 
 import duckdb  # noqa: E402
 

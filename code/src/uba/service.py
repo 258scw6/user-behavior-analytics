@@ -33,7 +33,7 @@ def get_dashboard_payload(database_path: str | Path) -> dict[str, Any]:
     """Return all data needed by the dashboard, read from DuckDB marts."""
     path = Path(database_path)
     if not path.is_file():
-        raise WarehouseNotReady(f"数据库不存在：{path}；请先运行 python app.py demo")
+        raise WarehouseNotReady(f"数据库不存在：{path}；请先运行 python code/app.py demo")
     try:
         con = duckdb.connect(str(path), read_only=True)
     except duckdb.Error as exc:

@@ -12,12 +12,13 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator, Sequence
 
-ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src"
+CODE_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = CODE_ROOT.parent
+SRC = CODE_ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-TMP_ROOT = ROOT / ".tmp" / "tests"
+TMP_ROOT = PROJECT_ROOT / ".tmp" / "tests"
 TMP_ROOT.mkdir(parents=True, exist_ok=True)
 
 RAW_HEADER = ["event_id", "user_id", "event_type", "event_time", "channel"]

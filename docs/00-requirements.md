@@ -59,7 +59,7 @@
 | NFR-01 | 可复现：相同生成参数得到相同 CSV 哈希；相同输入得到相同日活表。 |
 | NFR-02 | 可追溯：每一行可回到原始 CSV 行号；输出包含运行 ID、版本、输入哈希和统计口径。 |
 | NFR-03 | 规模：在本地普通笔记本上以百万级合成事件完成全链路，记录实测耗时与吞吐，不依赖付费服务、集群或公网。 |
-| NFR-04 | 可移植：Python 3.12+；仅一项第三方运行时依赖 DuckDB，版本固定于 `requirements.txt`。 |
+| NFR-04 | 可移植：Python 3.12+；仅一项第三方运行时依赖 DuckDB，版本固定于 `dependencies/requirements.txt`。 |
 | NFR-05 | 安全与隐私：仅用合成数据；Web 服务默认只监听 `127.0.0.1`；不执行输入字段。 |
 | NFR-06 | 可维护：模块化分层、类型注解、中文文档、清晰错误信息、全部源文件可用 UTF-8 阅读。 |
 
@@ -77,5 +77,4 @@
 | AC-08 | 完整运行演示数据 | `dau_daily.csv`、`data_quality.json`、`run_summary.json` 存在且计数恒等：`raw_rows = duplicate_rows_removed + rejected_rows + valid_events` |
 | AC-09 | 启动 `serve` 后请求页面与 API | `/`、`/api/health`、`/api/dashboard` 返回 200；页面包含 DAU 驾驶舱并由真实数据库结果驱动 |
 | AC-10 | 执行全部自动化测试 | 测试全部通过；测试报告记录命令、环境、通过数和耗时 |
-
 

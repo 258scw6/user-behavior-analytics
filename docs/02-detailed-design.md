@@ -6,7 +6,7 @@
 ## 1. 包结构与调用关系
 
 ```text
-app.py
+code/app.py
   └─ uba.cli.main(argv)
        ├─ generate → uba.generator.generate_events()
        ├─ run      → uba.pipeline.run_pipeline()
@@ -16,7 +16,7 @@ app.py
        └─ test     → python -m unittest discover -s tests -t . -v
 ```
 
-`app.py` 把 `src/` 加入 `sys.path`，不需要安装包即可运行；测试和 benchmark 也通过 `sys.path` 定位源码。运行时唯一第三方导入是 `duckdb`。
+`code/app.py` 把 `code/src/` 加入 `sys.path`，不需要安装包即可运行；测试和 benchmark 也通过 `sys.path` 定位源码。运行时唯一第三方导入是 `duckdb`。
 
 ## 2. 合成数据生成器
 

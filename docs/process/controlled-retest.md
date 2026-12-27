@@ -23,9 +23,9 @@
 ### A2. 实际命令与实测
 
 ```powershell
-.\.venv\Scripts\python.exe app.py demo --events 200000 --days 14 --seed 7 --duplicate-rate 0.10 `
+.\.venv\Scripts\python.exe code\app.py demo --events 200000 --days 14 --seed 7 --duplicate-rate 0.10 `
   --raw data\demo\alt\raw_events.csv --database data\warehouse\alt.duckdb --output-dir data\output\alt
-.\.venv\Scripts\python.exe app.py verify --input data\demo\alt\raw_events.csv `
+.\.venv\Scripts\python.exe code\app.py verify --input data\demo\alt\raw_events.csv `
   --database data\warehouse\alt.duckdb --output-dir data\output\alt
 ```
 
@@ -96,7 +96,7 @@ index = bisect_right(cdf, target)
 
 ## 复测 C：真实浏览器发现自定义日期缺陷 → 修复 → 复测
 
-这是任务书“验证一项 AI 建议、修改条件、预测结果并复测”的直接现场证据。测试工具是真实 Chromium（Playwright 1.66.1，可选开发依赖），执行脚本 `scripts/ui_smoke.py`；被测服务是最终百万演示 `http://127.0.0.1:8000`。
+这是任务书“验证一项 AI 建议、修改条件、预测结果并复测”的直接现场证据。测试工具是真实 Chromium（Playwright 1.66.1，可选开发依赖），执行脚本 `code/scripts/ui_smoke.py`；被测服务是最终百万演示 `http://127.0.0.1:8000`。
 
 > 历史记录说明：C1～C4 的日期/行数是缺陷首次发现与修复时初版9月数据的真实结果，必须保留，不能改写成一开始就成功。最终数据切到10月后，对同一脚本同步更新自定义测试参数并再次实际运行，结果见 C6；仓库中最新的 `ui_smoke_report.json`、截图和下载CSV均为最终10月版本。
 
@@ -127,7 +127,7 @@ index = bisect_right(cdf, target)
 
 `onDateInput()` 原先调用通用数值限幅 `clamp(value, lo, hi)`，内部是 `Math.min/Math.max` 并强制转数字；对 `"2026-09-10"` 这类 ISO 字符串转数字得到 `NaN`，使 `state.start/state.end` 变成数字 NaN，随后 `dateDot(NaN)` 调用 `.replaceAll` 抛错，导出文件名也成为 `NaN`。初始加载和“近7日”预设不经过这段代码，所以当时已有的后端测试与初始页面检查全部通过，只有真实修改日期才暴露。
 
-修复（`src/uba/web/app.js`，关键差异）：
+修复（`code/src/uba/web/app.js`，关键差异）：
 
 ```diff
 - start = clamp(start, state.minDate, state.maxDate);
@@ -142,7 +142,7 @@ index = bisect_right(cdf, target)
 
 数值 `clamp` 仍保留给坐标/数组索引等真正的数值场景；日期边界改用 ISO 日期的字典序比较。AI 的角色是提出并实施修复、编写真实浏览器预测用例；**没有把“代码看起来正确”当验证通过**，而是以修复后的实际浏览器输出为准。这里没有虚构“学生本人独立发现”，真实归属是本次 AI 辅助实现与测试过程。
 
-Git 证据：`git show 771ae73 -- src/uba/web/app.js` 可看到真实差异（修复提交的父提交 `57ee40c` 保留缺陷版本快照）；`git show 771ae73 --stat` 显示该提交只改关键前端文件 5 行增/3 行删。该提交是 AI 辅助完成的，不伪称是学生本人独立提交。
+Git 证据：`git show 771ae73 -- src/uba/web/app.js`（这里写的是重构前的历史路径）可看到真实差异（修复提交的父提交 `57ee40c` 保留缺陷版本快照）；`git show 771ae73 --stat` 显示该提交只改关键前端文件 5 行增/3 行删。该提交是 AI 辅助完成的，不伪称是学生本人独立提交。
 
 ### C4. 修复后首次复测（初版9月数据，历史记录）
 
@@ -165,7 +165,7 @@ Git 证据：`git show 771ae73 -- src/uba/web/app.js` 可看到真实差异（�
 
 ### C6. 最终10月数据复测
 
-应用户要求将默认观察窗口改为2026-10-12～10-23后，最终代码、最终仓库和最终截图再次实际运行真实 Chromium（`scripts/ui_smoke.py`，自定义参数默认改为2026-10-14～10-20）：
+应用户要求将默认观察窗口改为2026-10-12～10-23后，最终代码、最终仓库和最终截图再次实际运行真实 Chromium（`code/scripts/ui_smoke.py`，自定义参数默认改为2026-10-14～10-20）：
 
 | 检查 | 最终10月实际 |
 |---|---|
@@ -187,5 +187,5 @@ Git 证据：`git show 771ae73 -- src/uba/web/app.js` 可看到真实差异（�
 
 - 后端单测 + AI 自述不能替代端到端浏览器操作；日期/文件下载这类浏览器行为必须实际点击。
 - 缺陷影响的是自定义日期筛选后的页面/下载，不影响后端 DuckDB 数仓结果；修复后重新生成了所有页面证据。
-- Playwright 是可选开发依赖，不参与 `python app.py test` 的 24 项快速测试；共享项目或重装环境后若要复现浏览器证据，需要按 `requirements-dev.txt` 安装并准备 Chromium。
+- Playwright 是可选开发依赖，不参与 `python code/app.py test` 的 24 项快速测试；共享项目或重装环境后若要复现浏览器证据，需要按 `dependencies/requirements-dev.txt` 安装并准备 Chromium。
 - 仅测试了 Chromium 桌面 1600×1100 及脚本中触发的布局；未做 Firefox/Safari、移动真机、无障碍读屏或弱网压测，报告不夸大这些结论。

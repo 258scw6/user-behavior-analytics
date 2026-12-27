@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convenience entrypoint: python app.py <command> [options]."""
+"""Convenience entrypoint: python code/app.py <command> [options]."""
 
 from __future__ import annotations
 

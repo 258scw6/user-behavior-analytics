@@ -64,15 +64,15 @@
 
 | 模块 | 位置 | 主要职责 | 不负责 |
 |---|---|---|---|
-| 入口 | `app.py`、`src/uba/cli.py` | 解析命令、组织流程、输出可读摘要、把错误变为非零退出码 | 不实现业务 SQL |
-| 生成器 | `src/uba/generator.py` | 生成可复现 CSV 与注入预期清单；预计算权重 CDF 后用二分采样 | 不执行 ETL、不直接写数仓 |
-| 批处理 | `src/uba/pipeline.py` | 输入校验、DuckDB 清洗/去重/拒绝/事实/聚合、导出、运行历史 | 不提供 HTTP、不决定 UI |
-| 查询服务 | `src/uba/service.py` | 从最新已完成运行读出 dashboard JSON 所需全部聚合；只读打开 | 不改数据、不在服务层重算 DAU |
-| HTTP 层 | `src/uba/server.py` | 白名单静态资源、JSON API、错误码、安全响应头、本机监听 | 不执行任意路径、不渲染 HTML 业务逻辑 |
-| 前端 | `src/uba/web/` | 根据 API 数据做区间筛选汇总、SVG 图表、交互提示、CSV 导出 | 不自造指标；不依赖外网资源 |
-| 复核器 | `src/uba/verifier.py` | 用标准库逐行重新实现规则并复算，比较 JSON/CSV/DuckDB | 不调用 pipeline 的 SQL 来证明自己 |
-| 测试 | `tests/` | 规则边界、守恒、幂等、HTTP、独立复核与反篡改 | 不访问公网或真实数据 |
-| 证据脚本 | `scripts/benchmark.py`、`scripts/ui_smoke.py` | 可重复的规模实测；真实 Chromium 交互与截图 | 非运行时依赖，不影响主程序 |
+| 入口 | `code/app.py`、`code/src/uba/cli.py` | 解析命令、组织流程、输出可读摘要、把错误变为非零退出码 | 不实现业务 SQL |
+| 生成器 | `code/src/uba/generator.py` | 生成可复现 CSV 与注入预期清单；预计算权重 CDF 后用二分采样 | 不执行 ETL、不直接写数仓 |
+| 批处理 | `code/src/uba/pipeline.py` | 输入校验、DuckDB 清洗/去重/拒绝/事实/聚合、导出、运行历史 | 不提供 HTTP、不决定 UI |
+| 查询服务 | `code/src/uba/service.py` | 从最新已完成运行读出 dashboard JSON 所需全部聚合；只读打开 | 不改数据、不在服务层重算 DAU |
+| HTTP 层 | `code/src/uba/server.py` | 白名单静态资源、JSON API、错误码、安全响应头、本机监听 | 不执行任意路径、不渲染 HTML 业务逻辑 |
+| 前端 | `code/src/uba/web/` | 根据 API 数据做区间筛选汇总、SVG 图表、交互提示、CSV 导出 | 不自造指标；不依赖外网资源 |
+| 复核器 | `code/src/uba/verifier.py` | 用标准库逐行重新实现规则并复算，比较 JSON/CSV/DuckDB | 不调用 pipeline 的 SQL 来证明自己 |
+| 测试 | `code/tests/` | 规则边界、守恒、幂等、HTTP、独立复核与反篡改 | 不访问公网或真实数据 |
+| 证据脚本 | `code/scripts/benchmark.py`、`code/scripts/ui_smoke.py` | 可重复的规模实测；真实 Chromium 交互与截图 | 非运行时依赖，不影响主程序 |
 
 ## 5. 数据分层与流向
 
@@ -130,15 +130,15 @@
 | 输入时间无时区或时区口径不统一 | 跨日错算 DAU | 只收带时区 ISO 时刻；转 UTC 后按 Asia/Shanghai 取日；测试 16:00Z 边界与无时区拒绝 |
 | 同一 ID 内容冲突或首条非法 | 结果不可解释 | 显式报告 `conflicting_event_ids`；保留首条所有权并测试首条非法场景；文档说明生产系统应另行裁决 |
 | 用事件数冒充活跃用户数或把各维度用户相加 | 指标虚高 | 定义、SQL、独立复核与前端说明都坚持用户日去重 |
-| 环境/版本变化导致结果漂移 | 教师无法复现 | `requirements.txt` 固定版本；实测环境记录；CSV 哈希与日活 CSV 重复测试；Python/DuckDB 版本保留在运行摘要、复核报告与 API 元数据中，不在驾驶舱底部展示 |
+| 环境/版本变化导致结果漂移 | 教师无法复现 | `dependencies/requirements.txt` 固定版本；实测环境记录；CSV 哈希与日活 CSV 重复测试；Python/DuckDB 版本保留在运行摘要、复核报告与 API 元数据中，不在驾驶舱底部展示 |
 | 机时或磁盘有限 | 百万级审计库约 140 MB；热缓存结果不外推 | 默认百万演示约 7 s 量级完成；benchmark 与 demo 产物 Git 忽略；只提交小样例与摘要 |
 | 只靠 AI 自评价 | 自信错误、界面 bug | 实际运行测试和浏览器；发现日期筛选 bug 后修复并复测；独立 reviewer 只读评审；不编造个人经历 |
 | 课程报告的个人内容真实性 | AI 可辅助整理但不得虚构个人经历 | 当前只交付真实工程与 AI 实际记录；报告中的本人分工、体会与个人信息由用户确认 |
 
 ## 9. 验收对应
 
-- 需求 AC-01～AC-07：生成确定性、DAU 口径、跨日、重复/冲突、拒绝优先级、时区边界由 `tests/` 的可执行断言覆盖。
-- AC-08：百万 demo 已实际运行且行数守恒；运行记录见[demo控制台](evidence/demo_console.txt)及[独立复核记录](evidence/verify_console.txt)。数据库与导出物属于可重建运行产物，本次提交已清理，执行`app.py demo`可重新生成。
+- 需求 AC-01～AC-07：生成确定性、DAU 口径、跨日、重复/冲突、拒绝优先级、时区边界由 `code/tests/` 的可执行断言覆盖。
+- AC-08：百万 demo 已实际运行且行数守恒；运行记录见[demo控制台](evidence/demo_console.txt)及[独立复核记录](evidence/verify_console.txt)。数据库与导出物属于可重建运行产物，本次提交已清理，执行`code/app.py demo`可重新生成。
 - AC-09：`/`、`/api/health`、`/api/dashboard` 200 由 unittest 与真实浏览器验证；截图见 `docs/evidence/screenshots/`。
 - AC-10：24 项 unittest 全通过；原始测试输出见[unittest日志](evidence/test-output.txt)，真实浏览器测试结果见[交互测试记录](evidence/ui_smoke_report.json)。性能用三档规模实测，见[实测表](evidence/benchmark_table.md)。
 

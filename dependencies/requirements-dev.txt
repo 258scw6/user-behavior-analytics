@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# Optional: only for code/scripts/ui_smoke.py (real-browser interaction evidence).
+playwright==1.66.1
