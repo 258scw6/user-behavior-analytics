@@ -88,7 +88,7 @@ AI 推断生成器慢在每行 `random.choices(weights=8000用户)` 重建累计
 
 - 第 1 轮设计评审原文：[ai-review-round1.md](ai-review-round1.md)
 - [第 2 轮实现后独立复审原始要点与最终结论](ai-review-round2.md)
-- 实际 24 项测试、覆盖率式断言矩阵、性能/质量：[测试与实测报告](../evidence/test-report.md)
+- 原始测试与实测证据：[24项unittest输出](../evidence/test-output.txt)、[独立复核输出](../evidence/verify_console.txt)、[浏览器交互测试](../evidence/ui_smoke_report.json)、[性能实测](../evidence/benchmark_results.json)
 - 受控复测 A/B/C：[controlled-retest.md](controlled-retest.md)
 - 真实浏览器结构化结果：[ui_smoke_report.json](../evidence/ui_smoke_report.json)
 - 实际运行日志：[demo_console.txt](../evidence/demo_console.txt)、[verify_console.txt](../evidence/verify_console.txt)、[controlled_retest_console.txt](../evidence/controlled_retest_console.txt)
