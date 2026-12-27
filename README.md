@@ -1,6 +1,6 @@
 # 基于大数据的用户行为分析系统
 
-大数据综合实训第 03 题。这个项目用 Python 和 DuckDB 在本地完成用户行为分析：先生成模拟的用户行为日志，再经过清洗、去重和按日统计，得到每天有多少活跃用户（DAU），最后用网页展示结果。
+这个项目用 Python 和 DuckDB 在本地完成用户行为分析：先生成模拟的用户行为日志，再经过清洗、去重和按日统计，得到每天有多少活跃用户，最后用网页展示结果。
 
 项目只使用程序合成的数据，不包含真实用户信息。
 
@@ -59,23 +59,6 @@ uv venv .venv --python D:\python\python.exe
 uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 ```
 
-## 运行结果
-
-最终演示的数据窗口是 2026-10-12 至 2026-10-23，共 12 天。
-
-| 指标 | 结果 |
-|---|---:|
-| 原始记录 | 1,074,000 |
-| 删除重复 | 40,000 |
-| 规则拒绝 | 34,000 |
-| 有效事件 | 1,000,000 |
-| 有效用户 | 8,000 |
-| 日均 DAU | 7,856 |
-| 峰值 DAU | 7,889（2026-10-18） |
-| 数据有效率 | 93.11% |
-
-独立复核、24 项自动化测试和真实浏览器交互测试均已通过。详细的测试数据、耗时和过程记录放在 `docs` 目录中。
-
 ## 项目结构
 
 ```text
@@ -97,14 +80,10 @@ user-behavior-analytics/
 └─ docs/                  设计文档、测试记录、进度与 AI 记录
 ```
 
-`data/demo`、`data/warehouse` 和 `data/output` 是运行时生成的数据，不需要提交，执行 `app.py demo` 会重新生成。
-
 ## 文档
 
 - [需求规格说明书](docs/00-requirements.md)
 - [总体设计](docs/01-overall-design.md)
 - [详细设计](docs/02-detailed-design.md)
-- [测试与实测报告](docs/evidence/test-report.md)
-- [项目进度](docs/process/progress.md)
 - [AI协作记录](docs/process/ai-collaboration.md)
 - [受控复测记录](docs/process/controlled-retest.md)

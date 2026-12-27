@@ -138,8 +138,8 @@
 ## 9. 验收对应
 
 - 需求 AC-01～AC-07：生成确定性、DAU 口径、跨日、重复/冲突、拒绝优先级、时区边界由 `tests/` 的可执行断言覆盖。
-- AC-08：百万 demo 已实际运行，行数守恒与导出物存在；见`data/output/demo`真实产物及[测试报告](evidence/test-report.md)。
+- AC-08：百万 demo 已实际运行且行数守恒；运行记录见[demo控制台](evidence/demo_console.txt)、[独立复核记录](evidence/verify_console.txt)及[测试报告](evidence/test-report.md)。数据库与导出物属于可重建运行产物，本次提交已清理，执行`app.py demo`可重新生成。
 - AC-09：`/`、`/api/health`、`/api/dashboard` 200 由 unittest 与真实浏览器验证；截图见 `docs/evidence/screenshots/`。
 - AC-10：24 项 unittest 全通过；最终测试记录见[测试报告](evidence/test-report.md)。性能用三档规模实测，见[实测表](evidence/benchmark_table.md)。
 
-实训报告正文、个人姓名学号、教师评语等不在本次工程交付范围，待用户后续指示填写。
+实训报告已根据实际项目证据另行填写，与工程源代码、设计文档和过程记录一并提交；本设计文档只描述工程的总体设计，不重复报告正文与个人体会。

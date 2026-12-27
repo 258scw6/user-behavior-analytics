@@ -103,7 +103,7 @@
 
 ### 3.1 真实独立复核
 
-`.\.venv\Scripts\python.exe app.py verify` 对默认 demo 返回码 0，报告在`data/output/demo/verification_report.json`：
+`.\.venv\Scripts\python.exe app.py verify` 对默认 demo 返回码 0，复核报告生成在`data/output/demo/verification_report.json`（该文件属于运行产物，本次提交已清理，运行`demo`和`verify`可重新生成）：
 
 | 检查项 | 结果 |
 |---|---|
@@ -164,7 +164,7 @@
 | 类型 | 文件 |
 |---|---|
 | 自动化测试原始记录 | [test-output.txt](test-output.txt)（24 tests, OK） |
-| 默认百万运行 | [demo_console.txt](demo_console.txt)、[data/output/demo/run_summary.json](../../data/output/demo/run_summary.json)、[verification_report.json](../../data/output/demo/verification_report.json) |
+| 默认百万运行 | [demo_console.txt](demo_console.txt) 与 [verify_console.txt](verify_console.txt)；`data/output/demo/run_summary.json`、`data/output/demo/verification_report.json`为运行后生成的文件，本次提交已清理，可通过`demo`/`verify`重建 |
 | 独立复核默认运行 | [verify_console.txt](verify_console.txt) |
 | 性能 | [benchmark_results.json](benchmark_results.json)、[benchmark_table.md](benchmark_table.md)、[最终benchmark控制台](benchmark_console.txt)、[初版慢生成日志](generator_optimization_initial_benchmark.txt) |
 | 浏览器 | [ui_smoke_report.json](ui_smoke_report.json)、[总览截图](screenshots/dashboard_overview_1m.png)、[整页](screenshots/dashboard_full_1m.png)、[近7日](screenshots/dashboard_last7_1m.png)、[质量区](screenshots/dashboard_quality_1m.png) |

@@ -1,7 +1,6 @@
 # 详细设计
 
-> 项目：基于大数据的用户行为分析系统  
-> 版本：v1.0.0  
+> 项目：基于大数据的用户行为分析系统   
 > 对应：[需求规格](00-requirements.md) · [总体设计](01-overall-design.md)
 
 ## 1. 包结构与调用关系
@@ -272,10 +271,3 @@ FROM dates LEFT JOIN agg USING (date) ORDER BY dates.date;
 | 前端 fetch 失败/HTTP 非 2xx | 隐藏加载层，显示错误面板与服务器 detail，可点重试 |
 | 图表无数据/拒绝为 0 | 空状态或 0% 显示，不除零（显示 `0.0%`/DAU 为 0 时比率 0） |
 | 控制台日志 | 成功摘要列出运行 ID、每类计数、有效率、耗时、导出路径；verbose 可选HTTP日志；测试默认安静 |
-
-## 10. 依赖、可移植与代码来源
-
-- 运行时：`requirements.txt` 仅固定 `duckdb==2.0.1`；实测 Python 3.14.6、Windows 11。时区换算由 DuckDB SQL 的 ICU 函数完成，不依赖 Python `zoneinfo` 的额外 `tzdata` 包；已在只装 DuckDB 的干净虚拟环境中复跑测试通过，最终功能修复后又在项目环境复跑 24 项全部通过。`tests` 只依赖标准库 `unittest` 与 DuckDB。
-- 可选证据工具：`requirements-dev.txt` 固定 `playwright==1.66.1`；`scripts/ui_smoke.py` 需要可用的 Chromium，可 `python -m playwright install chromium` 或 `--executable` 指定已有程序。它不属于业务运行时。
-- Git 作者暂用本地中性身份 `uba-student <uba-student@localhost>`，仅用于本次离线提交，不声称真实个人姓名；最终提交前可改为本人配置。
-- 项目业务代码、文档、测试均为本次实训对话中新编写；没有复制外部业务代码片段。使用 DuckDB、Playwright、Chromium、Python 标准库遵循各自开源许可，未修改其源码。数据完全合成。
